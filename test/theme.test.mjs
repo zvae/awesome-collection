@@ -34,6 +34,8 @@ test('首次访问默认跟随系统，并立即响应系统深浅色变化', ()
     const page = browser({ dark });
     assert.equal(page.initial.theme, 'system');
     assert.equal(page.initial.colorScheme, dark ? 'dark' : 'light');
+    assert.equal(page.initial.themeReady, undefined);
+    assert.equal(page.dataset.themeReady, 'true');
     assert.deepEqual(page.selected(), ['system']);
     page.os(!dark);
     assert.equal(page.dataset.colorScheme, dark ? 'light' : 'dark');

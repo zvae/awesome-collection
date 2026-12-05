@@ -7,7 +7,7 @@ import { assertUniqueCollection } from './identity.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
-export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), repository, config, collection } = {}) {
+export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), repository, config, collection, builtAt = new Date().toISOString() } = {}) {
   config ??= JSON.parse(await readFile(resolve(root, 'config.json'), 'utf8'));
   if (repository === undefined) repository = process.env.GITHUB_REPOSITORY ?? config.repository ?? null;
   collection ??= JSON.parse(await readFile(resolve(root, 'data/collection.json'), 'utf8'));
@@ -25,12 +25,21 @@ export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), r
       category: entry.category, reason: entry.reason, tags: entry.tags, addedAt: entry.addedAt,
     };
   });
+  const buildDate = new Date(builtAt);
+  if (Number.isNaN(buildDate.valueOf())) throw new Error('网站构建时间无效。');
+  builtAt = buildDate.toISOString();
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(buildDate).map(part => [part.type, part.value]));
+  const values = { TITLE: config.title, DESCRIPTION: config.description, BUILT_AT: builtAt,
+    UPDATED_LABEL: `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}` };
   await mkdir(outDir, { recursive: true });
   const template = await readFile(resolve(root, 'web/index.html'), 'utf8');
-  const index = template.replace(/\{\{(TITLE|DESCRIPTION)\}\}/g, (_, key) => html(key === 'TITLE' ? config.title : config.description));
+  const index = template.replace(/\{\{(TITLE|DESCRIPTION|BUILT_AT|UPDATED_LABEL)\}\}/g, (_, key) => html(values[key]));
   await writeFile(resolve(outDir, 'index.html'), index);
   for (const filename of ['app.mjs', 'directory.mjs', 'theme.js', 'styles.css', 'favicon.svg']) await copyFile(resolve(root, 'web', filename), resolve(outDir, filename));
-  await writeFile(resolve(outDir, 'site-data.json'), `${JSON.stringify({ title: config.title, description: config.description, categories: config.categories, repository, entries }, null, 2)}\n`);
+  await writeFile(resolve(outDir, 'site-data.json'), `${JSON.stringify({ title: config.title, description: config.description, categories: config.categories, repository, builtAt, entries }, null, 2)}\n`);
   await writeFile(resolve(outDir, '.nojekyll'), '');
   return { outDir, count: entries.length };
 }

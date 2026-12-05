@@ -22,7 +22,11 @@
     if (event.key === key || event.key === null) { preference = read(); apply(); }
   });
   // interactive 阶段已解析控件，不必等待目录模块下载完成。
-  document.addEventListener('readystatechange', syncControls);
+  document.addEventListener('readystatechange', () => {
+    syncControls();
+    // 首次应用偏好直接显示，页面就绪后的切换才播放过渡。
+    root.dataset.themeReady = 'true';
+  });
   // 提前委托事件，使控件在其余脚本仍加载时也能操作。
   document.addEventListener('change', event => {
     if (event.target?.name !== 'theme' || event.target.type !== 'radio') return;

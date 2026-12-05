@@ -75,6 +75,23 @@ test('空收藏可以生成真实空站，HTML 配置转义，不需要真实 Gi
   assert.deepEqual(data.entries, []);
   assert.equal(data.repository, null);
 });
+
+test('页脚更新时间固定于构建，HTML 与数据一致并转换为北京时间', async t => {
+  const outDir = await temporary(t);
+  const options = { outDir, config, collection: { entries: [] }, repository: null };
+  for (const [builtAt, label] of [
+    ['2026-12-05T18:07:00.000Z', '2026-12-06 02:07'],
+    ['2026-12-06T00:00:00.000Z', '2026-12-06 08:00'],
+  ]) {
+    await buildSite({ ...options, builtAt });
+    const index = await readFile(join(outDir, 'index.html'), 'utf8');
+    const data = JSON.parse(await readFile(join(outDir, 'site-data.json'), 'utf8'));
+    assert.equal(data.builtAt, builtAt);
+    assert.ok(index.includes(`datetime="${builtAt}">${label}</time>（北京时间）`));
+    assert.doesNotMatch(index, /\{\{(?:BUILT_AT|UPDATED_LABEL)\}\}/);
+  }
+  await assert.rejects(buildSite({ ...options, builtAt: 'invalid' }), /构建时间无效/);
+});
 test('静态资源与数据地址适用于仓库子路径，没有根路径资源依赖', async t => {
   const outDir = await temporary(t);
   await buildSite({ outDir, config, collection: { entries }, repository: 'owner/list' });
