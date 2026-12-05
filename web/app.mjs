@@ -219,6 +219,8 @@ async function initialize() {
     }
     $('repository-link').href = repository;
     $('repository-link').hidden = false;
+    $('remove-link').href = `${repository}/issues/new?template=remove.yml`;
+    $('remove-link').hidden = false;
   }
   renderCategories();
   renderTags();

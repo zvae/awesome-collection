@@ -6,6 +6,8 @@
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
+移除入口：**Issues → New issue → 移除收藏**，填写现有地址和移除理由；审核通过后自动更新目录和网页。
+
 [在线导航](<https://zvae.github.io/awesome-collection/>) · [使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)
 
 Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-stars)，数量可能有缓存延迟。

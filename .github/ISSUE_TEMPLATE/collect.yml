@@ -1,7 +1,6 @@
 name: 收藏推荐
 description: 推荐一个有用的仓库、在线工具或网站，审核通过后加入导航。
 title: "[收藏] "
-labels: [collection, pending]
 body:
   - type: markdown
     attributes:

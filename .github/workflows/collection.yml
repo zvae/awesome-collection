@@ -21,9 +21,17 @@ permissions: {}
 concurrency:
   group: collection-writer
   cancel-in-progress: false
+  queue: max
 
 jobs:
   update:
+    if: >-
+      ${{ github.event_name != 'issues' ||
+          (!github.event.issue.pull_request &&
+           (startsWith(github.event.issue.title, '[收藏]') || startsWith(github.event.issue.title, '[移除收藏]') ||
+            contains(github.event.issue.labels.*.name, 'collection') || contains(github.event.issue.labels.*.name, 'removal')) &&
+           ((github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+            contains(fromJSON('["approved","rejected","duplicate","needs-info"]'), github.event.label.name))) }}
     # 外部 PR 不会进入本工作流；只运行默认分支中已有的代码。
     runs-on: ubuntu-latest
     outputs:
@@ -42,6 +50,7 @@ jobs:
       - name: 运行测试
         run: npm test
       - name: 初始化标签
+        if: github.event_name != 'issues'
         run: node scripts/collection.mjs labels
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,7 +71,7 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md data/collection.json data/approvals.json
+          git add README.md data/collection.json data/approvals.json data/removals.json
           if ! git diff --cached --quiet; then
             git commit -m 'chore: update collection directory'
             git push

@@ -1,0 +1,29 @@
+name: 移除收藏
+description: 请求从导航中移除已有条目，审核通过后自动下架。
+title: "[移除收藏] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请从现有目录复制仓库地址或预览地址，至少填写一个；两者都填时必须属于同一条收藏。
+        仓库所有者或指定维护者的请求可自动处理；其他投稿者需等待维护者添加 approved。
+        移除后会保留审核记录并更新来源 Issue。重新收录请新建“收藏推荐”Issue。
+  - type: input
+    id: repository
+    attributes:
+      label: 仓库地址
+      description: 与预览地址至少填写一个，使用目录中当前的 GitHub 仓库地址。
+      placeholder: https://github.com/owner/repo
+  - type: input
+    id: preview
+    attributes:
+      label: 预览地址
+      description: 与仓库地址至少填写一个。
+      placeholder: https://example.com
+  - type: textarea
+    id: reason
+    attributes:
+      label: 移除理由
+      description: 说明为何不再收录，例如已被替代、不再符合收藏范围等，最多 600 字符。
+    validations:
+      required: true

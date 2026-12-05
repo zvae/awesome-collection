@@ -21,3 +21,4 @@
 @media(min-width:1450px){.collection-table{min-width:100%}.collection-table thead th:nth-child(3){width:auto}}
 @media(max-width:760px){.results-bar{align-items:flex-start;flex-wrap:wrap;row-gap:13px}.results-bar .results-heading{align-items:center}.results-bar .results-controls{margin-left:auto;gap:9px}.view-switch button{padding:4px 10px}.table-wrap{border-radius:9px}.collection-table th,.collection-table td{padding:16px 14px}.card-bottom{align-items:flex-start}.entry-meta{flex:1}}
 @media(max-width:530px){.results-bar .results-controls{width:100%;margin-left:0;justify-content:space-between}.view-switch button{padding:5px 14px}.table-hint{font-size:12px}}
+footer a{font-size:14px;color:var(--green)}footer a:hover{text-decoration:underline}
