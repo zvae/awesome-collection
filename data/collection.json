@@ -59,6 +59,37 @@
       }
     },
     {
+      "id": "issue-9",
+      "repository": {
+        "id": 1449695486,
+        "fullName": "gelenmedya/rustyfiles",
+        "description": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
+        "stars": 3631,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://rustyfiles.com/",
+      "category": "效率工具",
+      "reason": "Rust 编写的 Windows / macOS 文件管理器，作为资源管理器与 Finder 的替代品；支持标签页、双栏、把压缩包当文件夹浏览、空格键快速预览，基于 GPUI 做 GPU 加速渲染，主打大目录下不冻结。适合嫌系统自带文件管理器功能太少、希望文件浏览更快更顺手的桌面用户。",
+      "tags": [
+        "Rust",
+        "文件管理",
+        "双栏",
+        "标签页",
+        "桌面应用",
+        "Windows",
+        "macOS"
+      ],
+      "addedAt": "2026-12-05T05:52:38.466Z",
+      "source": {
+        "issue": 9,
+        "url": "https://github.com/zvae/awesome-collection/issues/9",
+        "author": "zvae",
+        "bodyHash": "4ecd01fd35dea657b8032df012149808a6b5e944e807815b55bb79fbfd02e65c"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,
