@@ -2,12 +2,69 @@
   "version": 1,
   "entries": [
     {
+      "id": "issue-5",
+      "repository": {
+        "id": 110446844,
+        "fullName": "marktext/marktext",
+        "description": "📝A simple and elegant markdown editor, available for Linux, macOS and Windows.",
+        "stars": 64672,
+        "language": "TypeScript",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://www.marktext.me/",
+      "category": "效率工具",
+      "reason": "跨平台的 Markdown 编辑器，支持所见即所得编辑，适合日常写作、文档整理与本地 Markdown 文件编辑。",
+      "tags": [
+        "Markdown",
+        "编辑器",
+        "写作",
+        "跨平台"
+      ],
+      "addedAt": "2026-12-05T04:28:11.189Z",
+      "source": {
+        "issue": 5,
+        "url": "https://github.com/zvae/awesome-collection/issues/5",
+        "author": "zvae",
+        "bodyHash": "e397a05c9c6b81fbe796197a7de27a2b8610471bf6d35ce3ec45391d4a816266"
+      }
+    },
+    {
+      "id": "issue-6",
+      "repository": {
+        "id": 1204488303,
+        "fullName": "zhitongblog/solomd",
+        "description": "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.",
+        "stars": 1838,
+        "language": "TypeScript",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://solomd.app/",
+      "category": "效率工具",
+      "reason": "本地优先的 Markdown 编辑器，集成 AI 与 MCP，适合笔记整理、知识库管理和与编程助手协同处理文档。",
+      "tags": [
+        "Markdown",
+        "本地优先",
+        "AI",
+        "MCP",
+        "知识管理"
+      ],
+      "addedAt": "2026-12-05T04:28:11.189Z",
+      "source": {
+        "issue": 6,
+        "url": "https://github.com/zvae/awesome-collection/issues/6",
+        "author": "zvae",
+        "bodyHash": "78b3fef68857b7409ce1653990b5d96eee39eea59f188f3b7daf902b9f9d45e1"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,
         "fullName": "kunkundi/crossdesk",
         "description": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
-        "stars": 11693,
+        "stars": 11695,
         "language": "C++",
         "archived": false,
         "available": true
@@ -88,7 +145,7 @@
         "id": 1162410458,
         "fullName": "Thysrael/Horizon",
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
-        "stars": 15676,
+        "stars": 15677,
         "language": "Python",
         "archived": false,
         "available": true
@@ -115,7 +172,7 @@
         "id": 1267485499,
         "fullName": "vorssaint/vorssaint-utils",
         "description": "Free and open-source macOS menu bar toolkit.",
-        "stars": 37519,
+        "stars": 37520,
         "language": "Swift",
         "archived": false,
         "available": true
@@ -275,7 +332,7 @@
         "id": 1440956372,
         "fullName": "storytold/craft-anything",
         "description": "Craft Anything: understand how any software works, and craft your own.",
-        "stars": 48725,
+        "stars": 48727,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -328,7 +385,7 @@
         "id": 1465096154,
         "fullName": "onekb/OpenUU",
         "description": "",
-        "stars": 354,
+        "stars": 355,
         "language": "Swift",
         "archived": false,
         "available": true

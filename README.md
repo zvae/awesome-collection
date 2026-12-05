@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-共收藏 **13** 项。通过 Issue 投稿，审核通过后自动更新。
+共收藏 **15** 项。通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -16,7 +16,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 
 - [AI 与大模型](#category-1)（3）
 - [开发工具](#category-2)（3）
-- [效率工具](#category-3)（3）
+- [效率工具](#category-3)（5）
 - [网站与设计](#category-4)（1）
 - [数据处理](#category-5)（2）
 - [学习资源](#category-6)（0）
@@ -51,6 +51,8 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [vorssaint/vorssaint-utils](<https://github.com/vorssaint/vorssaint-utils>) | 开源的 macOS 菜单栏工具集，将常用系统操作与实用功能集中到菜单栏，适合整理日常桌面工作流。 | macOS · 菜单栏 · 效率工具 | [![Stars](https://img.shields.io/github/stars/vorssaint/vorssaint-utils?style=social)](https://github.com/vorssaint/vorssaint-utils/stargazers) | [预览](<https://vorssaint.com/>) | 手动收录 |
 | [onekb/OpenUU](<https://github.com/onekb/OpenUU>) | 支持整屏远程桌面与单应用窗口串流，可将远端应用放到本机工作区，适合多设备协作与远程办公。 | 远程桌面 · 单应用窗口 · 跨平台 · 自托管 | [![Stars](https://img.shields.io/github/stars/onekb/OpenUU?style=social)](https://github.com/onekb/OpenUU/stargazers) | [预览](<https://openuu.1kb.ren/>) | 手动收录 |
 | [kunkundi/crossdesk](<https://github.com/kunkundi/crossdesk>) | 支持 Web 客户端访问的跨平台远程桌面工具，适合远程控制、多端访问及自建远程协作环境。 | 远程桌面 · 跨平台 · Web客户端 · 自托管 | [![Stars](https://img.shields.io/github/stars/kunkundi/crossdesk?style=social)](https://github.com/kunkundi/crossdesk/stargazers) | [预览](<https://www.crossdesk.cn/>) | 手动收录 |
+| [marktext/marktext](<https://github.com/marktext/marktext>) | 跨平台的 Markdown 编辑器，支持所见即所得编辑，适合日常写作、文档整理与本地 Markdown 文件编辑。 | Markdown · 编辑器 · 写作 · 跨平台 | [![Stars](https://img.shields.io/github/stars/marktext/marktext?style=social)](https://github.com/marktext/marktext/stargazers) | [预览](<https://www.marktext.me/>) | [投稿 #5](https://github.com/zvae/awesome-collection/issues/5) |
+| [zhitongblog/solomd](<https://github.com/zhitongblog/solomd>) | 本地优先的 Markdown 编辑器，集成 AI 与 MCP，适合笔记整理、知识库管理和与编程助手协同处理文档。 | Markdown · 本地优先 · AI · MCP · 知识管理 | [![Stars](https://img.shields.io/github/stars/zhitongblog/solomd?style=social)](https://github.com/zhitongblog/solomd/stargazers) | [预览](<https://solomd.app/>) | [投稿 #6](https://github.com/zvae/awesome-collection/issues/6) |
 
 <a id="category-4"></a>
 
