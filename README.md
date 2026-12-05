@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-目前共收藏 **16** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
+目前共收藏 **17** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -17,7 +17,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 ## 分类目录
 
 - [AI 与大模型](#category-1)（3）
-- [开发工具](#category-2)（3）
+- [开发工具](#category-2)（4）
 - [效率工具](#category-3)（6）
 - [网站与设计](#category-4)（1）
 - [数据处理](#category-5)（2）
@@ -43,6 +43,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [ivankovic/omnidiff](<https://github.com/ivankovic/omnidiff>) | 面向代码、图片、PDF、字体等内容的差异对比工具，可集成 Git 工作流，适合更细致地查看文件变化。 | Rust · 差异对比 · Git · 命令行 | [![Stars](https://img.shields.io/github/stars/ivankovic/omnidiff?style=social)](https://github.com/ivankovic/omnidiff/stargazers) | [预览](<https://ivankovic.github.io/omnidiff/showcase/>) | 手动收录 |
 | [orbien-org/orbien](<https://github.com/orbien-org/orbien>) | 将本地服务暴露到公网的轻量隧道工具，提供跨平台桌面客户端与服务端 Web 管理界面，适合自建内网穿透。 | Rust · 内网穿透 · 自托管 · 跨平台 | [![Stars](https://img.shields.io/github/stars/orbien-org/orbien?style=social)](https://github.com/orbien-org/orbien/stargazers) | [预览](<https://orbien-org.github.io/orbien>) | 手动收录 |
 | [DEEIX-AI/Winc](<https://github.com/DEEIX-AI/Winc>) | Rust 编写、采用自有渲染引擎的桌面编辑器，可作为轻量原生代码编辑器的候选。 | Rust · 编辑器 · 桌面应用 | [![Stars](https://img.shields.io/github/stars/DEEIX-AI/Winc?style=social)](https://github.com/DEEIX-AI/Winc/stargazers) | [预览](<https://winc.si/>) | 手动收录 |
+| [feigeCode/navop](<https://github.com/feigeCode/navop>) | Rust + GPUI 编写的原生桌面工作台，把 MySQL / PostgreSQL / ClickHouse 等数据库客户端、Redis / MongoDB 浏览、SSH / SFTP、终端、端口转发与远程桌面收进同一个窗口，还提供 SQL 生成与 ACP Agent 协作，全程不依赖 WebView 或 Electron。适合后端与运维用一个工具替代数据库客户端加终端工具的组合。 | Rust · 数据库客户端 · SSH · 终端 · 桌面应用 · AI | [![Stars](https://img.shields.io/github/stars/feigeCode/navop?style=social)](https://github.com/feigeCode/navop/stargazers) | [预览](<https://navop.dev/>) | [投稿 #10](https://github.com/zvae/awesome-collection/issues/10) |
 
 <a id="category-3"></a>
 

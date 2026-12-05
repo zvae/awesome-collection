@@ -90,6 +90,36 @@
       }
     },
     {
+      "id": "issue-10",
+      "repository": {
+        "id": 1296111192,
+        "fullName": "feigeCode/navop",
+        "description": "Native desktop workspace for databases, servers, and AI — built with Rust and GPUI. No WebView, no Electron. MySQL, PostgreSQL, Redis, MongoDB, SSH/SFTP, terminals, remote desktop, and AI agents in one window. Focused Navop Shell and Navop Data editions available.",
+        "stars": 2325,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://navop.dev/",
+      "category": "开发工具",
+      "reason": "Rust + GPUI 编写的原生桌面工作台，把 MySQL / PostgreSQL / ClickHouse 等数据库客户端、Redis / MongoDB 浏览、SSH / SFTP、终端、端口转发与远程桌面收进同一个窗口，还提供 SQL 生成与 ACP Agent 协作，全程不依赖 WebView 或 Electron。适合后端与运维用一个工具替代数据库客户端加终端工具的组合。",
+      "tags": [
+        "Rust",
+        "数据库客户端",
+        "SSH",
+        "终端",
+        "桌面应用",
+        "AI"
+      ],
+      "addedAt": "2026-12-05T06:12:50.699Z",
+      "source": {
+        "issue": 10,
+        "url": "https://github.com/zvae/awesome-collection/issues/10",
+        "author": "zvae",
+        "bodyHash": "4bdcb316d05203d560b011ff8f134719b051a9d5329a0aba81b9695b29065b51"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,
