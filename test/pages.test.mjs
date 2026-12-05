@@ -88,6 +88,8 @@ test('页脚更新时间固定于构建，HTML 与数据一致并转换为北京
     const data = JSON.parse(await readFile(join(outDir, 'site-data.json'), 'utf8'));
     assert.equal(data.builtAt, builtAt);
     assert.ok(index.includes(`datetime="${builtAt}">${label}</time>（北京时间）`));
+    const version = new Date(builtAt).getTime().toString(36);
+    for (const asset of ['theme.js', 'app.mjs', 'styles.css']) assert.ok(index.includes(`./${asset}?v=${version}`));
     assert.doesNotMatch(index, /\{\{(?:BUILT_AT|UPDATED_LABEL)\}\}/);
   }
   await assert.rejects(buildSite({ ...options, builtAt: 'invalid' }), /构建时间无效/);
@@ -96,8 +98,8 @@ test('静态资源与数据地址适用于仓库子路径，没有根路径资�
   const outDir = await temporary(t);
   await buildSite({ outDir, config, collection: { entries }, repository: 'owner/list' });
   const index = await readFile(join(outDir, 'index.html'), 'utf8');
-  assert.match(index, /src="\.\/app\.mjs"/);
-  assert.match(index, /href="\.\/styles\.css"/);
+  assert.match(index, /src="\.\/app\.mjs\?v=[a-z0-9]+"/);
+  assert.match(index, /href="\.\/styles\.css\?v=[a-z0-9]+"/);
   const app = await readFile(join(outDir, 'app.mjs'), 'utf8');
   assert.match(app, /new URL\('\.\/site-data\.json', import\.meta\.url\)/);
   const base = 'https://owner.github.io/list/';

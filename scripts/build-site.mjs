@@ -32,11 +32,11 @@ export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), r
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).formatToParts(buildDate).map(part => [part.type, part.value]));
-  const values = { TITLE: config.title, DESCRIPTION: config.description, BUILT_AT: builtAt,
+  const values = { TITLE: config.title, DESCRIPTION: config.description, BUILT_AT: builtAt, ASSET_VERSION: buildDate.getTime().toString(36),
     UPDATED_LABEL: `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}` };
   await mkdir(outDir, { recursive: true });
   const template = await readFile(resolve(root, 'web/index.html'), 'utf8');
-  const index = template.replace(/\{\{(TITLE|DESCRIPTION|BUILT_AT|UPDATED_LABEL)\}\}/g, (_, key) => html(values[key]));
+  const index = template.replace(/\{\{(TITLE|DESCRIPTION|BUILT_AT|UPDATED_LABEL|ASSET_VERSION)\}\}/g, (_, key) => html(values[key]));
   await writeFile(resolve(outDir, 'index.html'), index);
   for (const filename of ['app.mjs', 'directory.mjs', 'theme.js', 'styles.css', 'favicon.svg']) await copyFile(resolve(root, 'web', filename), resolve(outDir, filename));
   await writeFile(resolve(outDir, 'site-data.json'), `${JSON.stringify({ title: config.title, description: config.description, categories: config.categories, repository, builtAt, entries }, null, 2)}\n`);
