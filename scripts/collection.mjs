@@ -113,7 +113,7 @@ export function renderReadme(config, collection) {
     `# ${escapeMarkdown(config.title)}`, '', escapeMarkdown(config.description), '',
     `共收藏 **${entries.length}** 项。通过 Issue 投稿，审核通过后自动更新。`, '',
     '提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。', '',
-    '[使用与部署](docs/SETUP.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)', '',
+    '[使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)', '',
     '<!-- 本文件由 npm run build 自动生成，请修改 config.json 或 data/collection.json。 -->', '',
     '## 分类目录', '',
     ...config.categories.map((name, i) => `- [${escapeMarkdown(name)}](#category-${i + 1})（${entries.filter(x => x.category === name).length}）`), '',

@@ -26,6 +26,8 @@ jobs:
   update:
     # 外部 PR 不会进入本工作流；只运行默认分支中已有的代码。
     runs-on: ubuntu-latest
+    outputs:
+      catalog_ready: ${{ steps.commit.outputs.catalog_ready }}
     permissions:
       contents: write
       issues: write
@@ -44,13 +46,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: 校验投稿并生成目录
-        run: node scripts/collection.mjs prepare
+        run: |
+          node scripts/collection.mjs prepare
+          npm run build:site
         env:
           GH_TOKEN: ${{ github.token }}
           COLLECTION_PLAN: ${{ runner.temp }}/collection-plan.json
       - name: 提交并推送目录和审核记录
+        id: commit
         shell: bash
         run: |
+          publish=false
+          if ! git diff --quiet -- data/collection.json; then
+            publish=true
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md data/collection.json data/approvals.json
@@ -58,8 +67,22 @@ jobs:
             git commit -m 'chore: update collection directory'
             git push
           fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            publish=true
+          fi
+          echo "catalog_ready=$publish" >> "$GITHUB_OUTPUT"
       - name: 提交成功后更新 Issue 状态
         run: node scripts/collection.mjs finalize
         env:
           GH_TOKEN: ${{ github.token }}
           COLLECTION_PLAN: ${{ runner.temp }}/collection-plan.json
+
+  pages:
+    needs: update
+    # 数据已推送后，即使更新 Issue 状态失败，也发布这次已获批的数据。
+    if: ${{ !cancelled() && needs.update.outputs.catalog_ready == 'true' }}
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

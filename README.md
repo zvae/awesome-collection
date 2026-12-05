@@ -6,7 +6,7 @@
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
-[使用与部署](docs/SETUP.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)
+[使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)
 
 <!-- 本文件由 npm run build 自动生成，请修改 config.json 或 data/collection.json。 -->
 

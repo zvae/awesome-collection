@@ -66,7 +66,7 @@ npm test
 npm run build
 ```
 
-`npm run build` 从 `config.json` 和 `data/collection.json` 生成 README，不请求网络。不要手工修改生成的 README；开头说明、标题和分类从配置读取。
+`npm run build` 从 `config.json` 和 `data/collection.json` 同时生成 README 与 `dist/` 导航网页，不请求网络。不要手工修改生成的 README；开头说明、标题和分类从配置读取。网页预览与发布见 [GitHub Pages 部署](PAGES.md)。
 
 修改分类时，同时修改 `config.json` 的 `categories` 与 `.github/ISSUE_TEMPLATE/collect.yml` 的分类选项，并迁移已收录数据中的旧分类；测试会检查它们是否一致。
 
