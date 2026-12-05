@@ -59,31 +59,6 @@
       }
     },
     {
-      "id": "issue-7",
-      "repository": {
-        "id": 1484267102,
-        "fullName": "zvae/awesome-collection",
-        "description": "Awesome 收藏导航",
-        "stars": 0,
-        "language": "JavaScript",
-        "archived": false,
-        "available": true
-      },
-      "previewUrl": null,
-      "category": "开发工具",
-      "reason": "临时验证新增与移除的自动化流程，验证完成后通过移除请求清理。",
-      "tags": [
-        "流程验证"
-      ],
-      "addedAt": "2026-12-05T04:56:06.025Z",
-      "source": {
-        "issue": 7,
-        "url": "https://github.com/zvae/awesome-collection/issues/7",
-        "author": "zvae",
-        "bodyHash": "cf8b5699160f6a0a995e3e01950eed460ca8943157611fce65165ca0f421dec2"
-      }
-    },
-    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,

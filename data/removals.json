@@ -1,1 +1,15 @@
-{}
+{
+  "8": {
+    "entryId": "issue-7",
+    "repository": "zvae/awesome-collection",
+    "previewUrl": null,
+    "sourceIssue": 7,
+    "sourceBodyHash": "cf8b5699160f6a0a995e3e01950eed460ca8943157611fce65165ca0f421dec2",
+    "removalIssue": 8,
+    "bodyHash": "4d0f32911d7acd2ef000b9cfb78b74cc66eefac002585413dde3ba11f6b8efee",
+    "reason": "自动化流程验证完成，移除临时测试收藏。",
+    "approvedBy": "zvae",
+    "approvedAt": "2026-12-05T04:57:17.262Z",
+    "removedAt": "2026-12-05T04:57:17.262Z"
+  }
+}
