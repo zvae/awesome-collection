@@ -250,3 +250,35 @@ test('定时刷新已关闭的已收录投稿，数据稳定且可补齐未完�
   await finalize(api, unclosed.plan);
   assert.equal(api.writes.at(-1).payload.state, 'closed');
 });
+
+test('首次手动收录不伪造 Issue，后续投稿也能与手动条目去重', async () => {
+  const first = await run([issue({ user: { login: 'owner' } })]);
+  const manual = structuredClone(first.collection);
+  manual.entries[0].id = 'repo-100';
+  manual.entries[0].source = { type: 'manual', author: 'owner', url: 'https://github.com/example/tool' };
+  const readme = renderReadme(config, manual);
+  assert.match(readme, /手动收录/);
+  assert.doesNotMatch(readme, /投稿 #undefined|投稿 #null/);
+  const next = await run([issue({ number: 2, user: { login: 'owner' } })], { collection: manual });
+  assert.equal(next.collection.entries.length, 1);
+  assert.equal(next.plan[0].status, 'duplicate');
+  assert.match(next.plan[0].message, /手动收录条目/);
+  assert.doesNotMatch(next.plan[0].message, /#undefined|#null/);
+});
+
+test('自定义状态标签无需预先登记，观察中条目仍可正常发布', async () => {
+  const target = issue({ user: { login: 'owner' }, body: body({ '标签': '观察中, 待体验, 自定义状态' }) });
+  const result = await run([target]);
+  assert.deepEqual(result.collection.entries[0].tags, ['观察中', '待体验', '自定义状态']);
+  assert.equal(result.plan[0].status, 'included');
+});
+
+test('定时刷新手动收录仓库保留个人说明和标签', async () => {
+  const first = await run([issue({ user: { login: 'owner' }, body: body({ '标签': '观察中' }) })]);
+  first.collection.entries[0].source = { type: 'manual' };
+  first.collection.entries[0].repository.stars = 1;
+  const result = await run([], { collection: first.collection });
+  assert.equal(result.collection.entries[0].repository.stars, metadata.stars);
+  assert.deepEqual(result.collection.entries[0].tags, ['观察中']);
+  assert.equal(result.collection.entries[0].reason, first.collection.entries[0].reason);
+});

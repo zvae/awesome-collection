@@ -6,8 +6,9 @@ import { safeUrl, repositoryUrl } from '../web/directory.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
-export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), repository = process.env.GITHUB_REPOSITORY ?? null, config, collection } = {}) {
+export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), repository, config, collection } = {}) {
   config ??= JSON.parse(await readFile(resolve(root, 'config.json'), 'utf8'));
+  if (repository === undefined) repository = process.env.GITHUB_REPOSITORY ?? config.repository ?? null;
   collection ??= JSON.parse(await readFile(resolve(root, 'data/collection.json'), 'utf8'));
   if (repository && !/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('GITHUB_REPOSITORY 格式无效。');
   if (!Array.isArray(config.categories) || !Array.isArray(collection.entries)) throw new Error('分类或收藏数据格式无效。');

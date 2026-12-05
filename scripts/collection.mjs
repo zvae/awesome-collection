@@ -88,7 +88,7 @@ const previewKey = value => {
   return url.href.replace(/\/$/, '');
 };
 export function findDuplicate(entries, candidate, issueNumber) {
-  return entries.find(entry => entry.source.issue !== issueNumber && (
+  return entries.find(entry => entry.source?.issue !== issueNumber && (
     (candidate.repository && entry.repository && String(candidate.repository.id) === String(entry.repository.id)) ||
     (candidate.previewUrl && entry.previewUrl && previewKey(candidate.previewUrl) === previewKey(entry.previewUrl))
   ));
@@ -113,7 +113,7 @@ export function renderReadme(config, collection) {
     `# ${escapeMarkdown(config.title)}`, '', escapeMarkdown(config.description), '',
     `共收藏 **${entries.length}** 项。通过 Issue 投稿，审核通过后自动更新。`, '',
     '提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。', '',
-    '[使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)', '',
+    `${config.siteUrl && /^https:\/\/[a-zA-Z0-9.-]+(?:\/[^\s<>]*)?$/.test(config.siteUrl) ? `[在线导航](<${config.siteUrl}>) · ` : ''}[使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)`, '',
     '<!-- 本文件由 npm run build 自动生成，请修改 config.json 或 data/collection.json。 -->', '',
     '## 分类目录', '',
     ...config.categories.map((name, i) => `- [${escapeMarkdown(name)}](#category-${i + 1})（${entries.filter(x => x.category === name).length}）`), '',
@@ -133,7 +133,9 @@ export function renderReadme(config, collection) {
         const repo = entry.repository;
         lines.push(`⭐ ${repo.stars} · ${escapeMarkdown(repo.language ?? '未标注语言')}${repo.archived ? ' · 已归档' : ''}${repo.available === false ? ' · 仓库当前不可访问' : ''}`, '');
       }
-      lines.push(`收录于 ${entry.addedAt.slice(0, 10)} · [投稿 #${entry.source.issue}](${entry.source.url})`, '');
+      const source = Number.isInteger(entry.source?.issue) && entry.source.issue > 0
+        ? `[投稿 #${entry.source.issue}](${entry.source.url})` : '手动收录';
+      lines.push(`收录于 ${entry.addedAt.slice(0, 10)} · ${source}`, '');
     }
   });
   return `${lines.join('\n').trimEnd()}\n`;
@@ -246,7 +248,9 @@ export async function prepare({ config, collection, approvals, event = {}, repos
     const duplicate = findDuplicate(collection.entries, candidate, issue.number);
     if (duplicate) {
       delete approvals[issue.number];
-      result('duplicate', `该仓库或预览地址已经收录，见投稿 #${duplicate.source.issue}。`);
+      const reference = Number.isInteger(duplicate.source?.issue) && duplicate.source.issue > 0
+        ? `见投稿 #${duplicate.source.issue}` : '见目录中的手动收录条目';
+      result('duplicate', `该仓库或预览地址已经收录，${reference}。`);
       continue;
     }
     const index = collection.entries.findIndex(x => x.source.issue === issue.number);

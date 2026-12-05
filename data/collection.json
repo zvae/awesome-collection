@@ -1,4 +1,353 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "repo-1465096154",
+      "repository": {
+        "id": 1465096154,
+        "fullName": "onekb/OpenUU",
+        "description": "",
+        "stars": 353,
+        "language": "Swift",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://openuu.1kb.ren/",
+      "category": "效率工具",
+      "reason": "支持整屏远程桌面与单应用窗口串流，可将远端应用放到本机工作区，适合多设备协作与远程办公。",
+      "tags": [
+        "远程桌面",
+        "单应用窗口",
+        "跨平台",
+        "自托管"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/onekb/OpenUU"
+      }
+    },
+    {
+      "id": "repo-720999514",
+      "repository": {
+        "id": 720999514,
+        "fullName": "kunkundi/crossdesk",
+        "description": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
+        "stars": 11691,
+        "language": "C++",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://www.crossdesk.cn/",
+      "category": "效率工具",
+      "reason": "支持 Web 客户端访问的跨平台远程桌面工具，适合远程控制、多端访问及自建远程协作环境。",
+      "tags": [
+        "远程桌面",
+        "跨平台",
+        "Web客户端",
+        "自托管"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/kunkundi/crossdesk"
+      }
+    },
+    {
+      "id": "repo-1162410458",
+      "repository": {
+        "id": 1162410458,
+        "fullName": "Thysrael/Horizon",
+        "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+        "stars": 15676,
+        "language": "Python",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://www.horizon1123.top/",
+      "category": "AI 与大模型",
+      "reason": "聚合多来源资讯并借助 AI 生成中英文简报，适合搭建个人新闻雷达、跟踪关注主题与自动化资讯整理。",
+      "tags": [
+        "AI",
+        "资讯聚合",
+        "自动化",
+        "日报"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/Thysrael/Horizon"
+      }
+    },
+    {
+      "id": "repo-872119017",
+      "repository": {
+        "id": 872119017,
+        "fullName": "D4Vinci/Scrapling",
+        "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+        "stars": 108053,
+        "language": "Python",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://scrapling.readthedocs.io/en/latest/",
+      "category": "数据处理",
+      "reason": "覆盖请求、页面解析与爬取流程的 Python Web 采集框架，适合网页数据提取和自动化采集任务。",
+      "tags": [
+        "Python",
+        "爬虫",
+        "数据采集",
+        "自动化"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/D4Vinci/Scrapling"
+      }
+    },
+    {
+      "id": "repo-1445237330",
+      "repository": {
+        "id": 1445237330,
+        "fullName": "DEEIX-AI/Winc",
+        "description": "Winc is a desktop editor built with Rust and its own rendering engine. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
+        "stars": 2289,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://winc.si/",
+      "category": "开发工具",
+      "reason": "Rust 编写、采用自有渲染引擎的桌面编辑器，可作为轻量原生代码编辑器的候选。",
+      "tags": [
+        "Rust",
+        "编辑器",
+        "桌面应用"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/DEEIX-AI/Winc"
+      }
+    },
+    {
+      "id": "repo-1078209382",
+      "repository": {
+        "id": 1078209382,
+        "fullName": "ivankovic/omnidiff",
+        "description": "Fast, robust, accurate diffing ",
+        "stars": 1581,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://ivankovic.github.io/omnidiff/showcase/",
+      "category": "开发工具",
+      "reason": "面向代码、图片、PDF、字体等内容的差异对比工具，可集成 Git 工作流，适合更细致地查看文件变化。",
+      "tags": [
+        "Rust",
+        "差异对比",
+        "Git",
+        "命令行"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/ivankovic/omnidiff"
+      }
+    },
+    {
+      "id": "repo-1362500179",
+      "repository": {
+        "id": 1362500179,
+        "fullName": "SpringHgui/daro",
+        "description": "A cross-platform database desktop client built with Rust；Navicat replacement；navicat 替代品； 纯Rust构建的轻量级桌面数据库管理工具；保留navicat手感；",
+        "stars": 113,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": null,
+      "category": "数据处理",
+      "reason": "Rust 构建的跨平台桌面数据库客户端，可作为数据库管理工具的候选，继续观察功能完善度与稳定性。",
+      "tags": [
+        "数据库",
+        "桌面应用",
+        "Rust",
+        "观察中"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/SpringHgui/daro"
+      }
+    },
+    {
+      "id": "repo-1326564974",
+      "repository": {
+        "id": 1326564974,
+        "fullName": "orbien-org/orbien",
+        "description": "A lightweight high-performance tunneling tool (~5 MB binary) for exposing local services to the public internet. Supports multiple transport and application protocols, with a pure-Rust cross-platform desktop client and server web UI.",
+        "stars": 1615,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://orbien-org.github.io/orbien",
+      "category": "开发工具",
+      "reason": "将本地服务暴露到公网的轻量隧道工具，提供跨平台桌面客户端与服务端 Web 管理界面，适合自建内网穿透。",
+      "tags": [
+        "Rust",
+        "内网穿透",
+        "自托管",
+        "跨平台"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/orbien-org/orbien"
+      }
+    },
+    {
+      "id": "repo-1267485499",
+      "repository": {
+        "id": 1267485499,
+        "fullName": "vorssaint/vorssaint-utils",
+        "description": "Free and open-source macOS menu bar toolkit.",
+        "stars": 37519,
+        "language": "Swift",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://vorssaint.com/",
+      "category": "效率工具",
+      "reason": "开源的 macOS 菜单栏工具集，将常用系统操作与实用功能集中到菜单栏，适合整理日常桌面工作流。",
+      "tags": [
+        "macOS",
+        "菜单栏",
+        "效率工具"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/vorssaint/vorssaint-utils"
+      }
+    },
+    {
+      "id": "repo-1353927715",
+      "repository": {
+        "id": 1353927715,
+        "fullName": "ch6vip/novel-sound",
+        "description": "「什锦铺」免费开源的内容聚合客户端：小说、短剧、漫剧、听书、漫画一站搞定 | Flutter UI + Rust 核心 | Android / Windows / Linux | 无广告",
+        "stars": 1935,
+        "language": "Dart",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://novel.tttq.de/",
+      "category": "其他",
+      "reason": "整合小说、听书、漫画等内容的跨平台阅读客户端，适合作为阅读与音频内容管理工具的候选。",
+      "tags": [
+        "阅读",
+        "听书",
+        "Flutter",
+        "跨平台"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/ch6vip/novel-sound"
+      }
+    },
+    {
+      "id": "repo-1373614120",
+      "repository": {
+        "id": 1373614120,
+        "fullName": "robbietilton/Compositor",
+        "description": "The Photoshop alternative for Mac",
+        "stars": 19038,
+        "language": "Swift",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": null,
+      "category": "网站与设计",
+      "reason": "面向 Mac 的图像编辑工具，可作为图片处理与设计工作流的候选，便于跟踪原生桌面图像编辑方案。",
+      "tags": [
+        "macOS",
+        "图像编辑",
+        "设计工具"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/robbietilton/Compositor"
+      }
+    },
+    {
+      "id": "repo-1316470719",
+      "repository": {
+        "id": 1316470719,
+        "fullName": "hypit-ai/hypit",
+        "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
+        "stars": 32408,
+        "language": "TypeScript",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://hypit.ai/",
+      "category": "AI 与大模型",
+      "reason": "用 AI Agent 串联视频脚本、素材与变体制作，适合研究视频内容创作和自动化生产流程。",
+      "tags": [
+        "AI",
+        "视频制作",
+        "自动化",
+        "内容创作"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/hypit-ai/hypit"
+      }
+    },
+    {
+      "id": "repo-1440956372",
+      "repository": {
+        "id": 1440956372,
+        "fullName": "storytold/craft-anything",
+        "description": "Craft Anything: understand how any software works, and craft your own.",
+        "stars": 48715,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": null,
+      "category": "AI 与大模型",
+      "reason": "通过软件界面与行为分析辅助构建网站、应用或游戏，适合研究 AI 辅助的软件理解与项目生成流程。",
+      "tags": [
+        "AI",
+        "软件分析",
+        "代码生成",
+        "Rust"
+      ],
+      "addedAt": "2026-12-05T03:59:10.000Z",
+      "source": {
+        "type": "manual",
+        "author": "zvae",
+        "url": "https://github.com/storytold/craft-anything"
+      }
+    }
+  ]
 }

@@ -14,3 +14,4 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* 正文与操作控件保持可读；小字号仅用于辅助信息。 */
 .description,.card-reason{font-size:16px}.category-button,.tag-button,.card-tag,.sort-label select,.card-links a,.button,.filter-label,.text-button{font-size:14px}.entry-kind,.category-chip,.entry-meta,.result-count,footer{font-size:12px}.empty p{font-size:16px}.stats{font-size:14px}
+.watch-tag{background:#fff4db;color:#80521a;border-color:#e8c991}.watch-tag:hover{background:#f8e8c4;color:#68400f}.tag-button.watch-tag[aria-pressed=true]{background:#80521a;color:#fff;border-color:#80521a}

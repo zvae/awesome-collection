@@ -47,5 +47,5 @@ body:
     id: tags
     attributes:
       label: 标签
-      description: 可选；用中文或英文逗号分隔，最多 8 个标签，每个不超过 24 字符。
-      placeholder: Python, 自动化, 免费
+      description: 可选；用中文或英文逗号分隔，可自由增加主题或使用状态（如观察中、常用、待体验）。最多 8 个标签，每个不超过 24 字符。
+      placeholder: Python, 自动化, 观察中

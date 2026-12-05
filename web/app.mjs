@@ -59,7 +59,7 @@ function renderTags() {
   const fragment = document.createDocumentFragment();
   if (!tags.length) fragment.append(node('span', 'no-tags', '还没有标签'));
   for (const [tag, count] of tags) {
-    const button = node('button', 'tag-button', `${tag} ${count}`);
+    const button = node('button', `tag-button${tag === '观察中' ? ' watch-tag' : ''}`, `${tag} ${count}`);
     button.type = 'button';
     button.setAttribute('aria-pressed', String(state.tag === tag));
     button.setAttribute('aria-label', `${tag}，${count} 项收藏`);
@@ -82,7 +82,7 @@ function renderCard(entry) {
   article.append(top, node('p', 'card-reason', entry.reason));
   const tagList = node('div', 'card-tags');
   for (const tag of entry.tags) {
-    const button = node('button', 'card-tag', tag);
+    const button = node('button', `card-tag${tag === '观察中' ? ' watch-tag' : ''}`, tag);
     button.type = 'button';
     button.setAttribute('aria-label', `筛选标签：${tag}`);
     button.addEventListener('click', () => choose({ tag }));

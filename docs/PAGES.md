@@ -42,7 +42,7 @@ npm run preview
 
 所有资源使用相对地址，适配 GitHub Pages 的 `/仓库名/` 子路径，无需配置 base URL。测试子路径可设置 `$env:PREVIEW_BASE='/awesome-collection/'` 后运行预览，再打开终端中的地址。
 
-线上构建从 Actions 的 `GITHUB_REPOSITORY` 自动生成投稿和源码链接。本地没有这个环境变量时，隐藏这两个入口；不生成假的 GitHub 链接。
+线上构建优先从 Actions 的 `GITHUB_REPOSITORY` 生成投稿和源码链接；本地使用 `config.json` 的 `repository`。两者都未配置时隐藏入口。README 的在线导航链接来自配置中的 `siteUrl`。
 
 ## 网页文件
 

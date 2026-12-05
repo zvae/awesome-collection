@@ -92,3 +92,17 @@ test('构建拒绝坏地址与未知分类，不将潜在危险内容带到发�
     await assert.rejects(buildSite({ outDir, config, collection: { entries: [entry] }, repository: null }));
   }
 });
+
+test('本地构建使用配置的真实仓库地址，也可显式隐藏仓库入口', async t => {
+  const outDir = await temporary(t);
+  const envValue = process.env.GITHUB_REPOSITORY;
+  delete process.env.GITHUB_REPOSITORY;
+  try {
+    await buildSite({ outDir, config: { ...config, repository: 'zvae/awesome-collection' }, collection: { entries: [] } });
+    assert.equal(JSON.parse(await readFile(join(outDir, 'site-data.json'), 'utf8')).repository, 'zvae/awesome-collection');
+    await buildSite({ outDir, config: { ...config, repository: 'zvae/awesome-collection' }, collection: { entries: [] }, repository: null });
+    assert.equal(JSON.parse(await readFile(join(outDir, 'site-data.json'), 'utf8')).repository, null);
+  } finally {
+    if (envValue === undefined) delete process.env.GITHUB_REPOSITORY; else process.env.GITHUB_REPOSITORY = envValue;
+  }
+});
