@@ -1,0 +1,51 @@
+name: 收藏推荐
+description: 推荐一个有用的仓库、在线工具或网站，审核通过后加入导航。
+title: "[收藏] "
+labels: [collection, pending]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        仓库地址和预览地址至少填写一个，也可以都填。分类、说明必填，标签可选。
+        提交后机器人会校验格式；其他用户的投稿需要维护者加 approved 标签批准。
+        修改已批准的正文需要重新审核；已收录条目会保留旧版本，直到新版本通过。
+  - type: input
+    id: repository
+    attributes:
+      label: 仓库地址
+      description: 可选；目前支持 GitHub 仓库。与预览地址至少填写一个。
+      placeholder: https://github.com/owner/repo
+  - type: input
+    id: preview
+    attributes:
+      label: 预览地址
+      description: 可选；填写网站或在线演示的完整 http/https 地址。与仓库地址至少填写一个。
+      placeholder: https://example.com
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - AI 与大模型
+        - 开发工具
+        - 效率工具
+        - 网站与设计
+        - 数据处理
+        - 学习资源
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 推荐理由（说明）
+      description: 说明它有什么用、适合什么场景；最多 600 字符。
+      placeholder: 它可以帮我……，适合……
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: 标签
+      description: 可选；用中文或英文逗号分隔，最多 8 个标签，每个不超过 24 字符。
+      placeholder: Python, 自动化, 免费

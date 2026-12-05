@@ -1,0 +1,12 @@
+{
+  "name": "awesome-collection",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "通过 Issue 投稿和人工审核维护的个人收藏导航",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/collection.mjs render"
+  }
+}

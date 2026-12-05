@@ -1,0 +1,65 @@
+name: 收藏审核与目录更新
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled]
+  schedule:
+    # 默认 UTC，即每天北京时间 09:23。避开整点。
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/collection.yml'
+      - '.github/ISSUE_TEMPLATE/**'
+      - 'scripts/**'
+      - 'config.json'
+      - 'data/**'
+
+permissions: {}
+
+concurrency:
+  group: collection-writer
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # 外部 PR 不会进入本工作流；只运行默认分支中已有的代码。
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 运行测试
+        run: npm test
+      - name: 初始化标签
+        run: node scripts/collection.mjs labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: 校验投稿并生成目录
+        run: node scripts/collection.mjs prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COLLECTION_PLAN: ${{ runner.temp }}/collection-plan.json
+      - name: 提交并推送目录和审核记录
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md data/collection.json data/approvals.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update collection directory'
+            git push
+          fi
+      - name: 提交成功后更新 Issue 状态
+        run: node scripts/collection.mjs finalize
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COLLECTION_PLAN: ${{ runner.temp }}/collection-plan.json

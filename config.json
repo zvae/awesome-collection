@@ -1,0 +1,8 @@
+{
+  "title": "我的收藏导航",
+  "description": "记录值得收藏的开源项目、在线工具与网站。",
+  "maintainers": [],
+  "autoApproveMaintainers": true,
+  "categories": ["AI 与大模型", "开发工具", "效率工具", "网站与设计", "数据处理", "学习资源", "其他"],
+  "refreshRepositoryMetadata": true
+}
