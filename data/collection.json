@@ -120,6 +120,37 @@
       }
     },
     {
+      "id": "issue-11",
+      "repository": {
+        "id": 1352518039,
+        "fullName": "zvae/devtools_hub",
+        "description": "实用小工具，主题是剪贴板工具，并添加（长）截图、贴图、json格式化等功能",
+        "stars": 2,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": null,
+      "category": "效率工具",
+      "reason": "Rust + egui 编写的桌面小工具集，覆盖 macOS 与 Windows：剪贴板历史管理、文件搜索、JSON 编辑与格式化、时间戳转换、随机密码生成、Base64 / URL / UTF-8 编解码，以及截屏标注与贴图；还参照 uTools 做了鼠标中键快捷面板，选中 JSON 或时间戳后按中键即可带入对应工具。适合想要一个轻量本地工具收纳盒的用户。",
+      "tags": [
+        "Rust",
+        "剪贴板",
+        "截图贴图",
+        "JSON",
+        "时间戳",
+        "密码生成",
+        "桌面应用"
+      ],
+      "addedAt": "2026-12-05T11:08:36.586Z",
+      "source": {
+        "issue": 11,
+        "url": "https://github.com/zvae/awesome-collection/issues/11",
+        "author": "zvae",
+        "bodyHash": "954cdc4552051c2c21d0564ba7ba943cb141af11d6eb36aa6c53a0e0c40f9c97"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,

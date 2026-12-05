@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-目前共收藏 **17** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
+目前共收藏 **18** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -18,7 +18,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 
 - [AI 与大模型](#category-1)（3）
 - [开发工具](#category-2)（4）
-- [效率工具](#category-3)（6）
+- [效率工具](#category-3)（7）
 - [网站与设计](#category-4)（1）
 - [数据处理](#category-5)（2）
 - [学习资源](#category-6)（0）
@@ -57,6 +57,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [marktext/marktext](<https://github.com/marktext/marktext>) | 跨平台的 Markdown 编辑器，支持所见即所得编辑，适合日常写作、文档整理与本地 Markdown 文件编辑。 | Markdown · 编辑器 · 写作 · 跨平台 | [![Stars](https://img.shields.io/github/stars/marktext/marktext?style=social)](https://github.com/marktext/marktext/stargazers) | [预览](<https://www.marktext.me/>) | [投稿 #5](https://github.com/zvae/awesome-collection/issues/5) |
 | [zhitongblog/solomd](<https://github.com/zhitongblog/solomd>) | 本地优先的 Markdown 编辑器，集成 AI 与 MCP，适合笔记整理、知识库管理和与编程助手协同处理文档。 | Markdown · 本地优先 · AI · MCP · 知识管理 | [![Stars](https://img.shields.io/github/stars/zhitongblog/solomd?style=social)](https://github.com/zhitongblog/solomd/stargazers) | [预览](<https://solomd.app/>) | [投稿 #6](https://github.com/zvae/awesome-collection/issues/6) |
 | [gelenmedya/rustyfiles](<https://github.com/gelenmedya/rustyfiles>) | Rust 编写的 Windows / macOS 文件管理器，作为资源管理器与 Finder 的替代品；支持标签页、双栏、把压缩包当文件夹浏览、空格键快速预览，基于 GPUI 做 GPU 加速渲染，主打大目录下不冻结。适合嫌系统自带文件管理器功能太少、希望文件浏览更快更顺手的桌面用户。 | Rust · 文件管理 · 双栏 · 标签页 · 桌面应用 · Windows · macOS | [![Stars](https://img.shields.io/github/stars/gelenmedya/rustyfiles?style=social)](https://github.com/gelenmedya/rustyfiles/stargazers) | [预览](<https://rustyfiles.com/>) | [投稿 #9](https://github.com/zvae/awesome-collection/issues/9) |
+| [zvae/devtools\_hub](<https://github.com/zvae/devtools_hub>) | Rust + egui 编写的桌面小工具集，覆盖 macOS 与 Windows：剪贴板历史管理、文件搜索、JSON 编辑与格式化、时间戳转换、随机密码生成、Base64 / URL / UTF-8 编解码，以及截屏标注与贴图；还参照 uTools 做了鼠标中键快捷面板，选中 JSON 或时间戳后按中键即可带入对应工具。适合想要一个轻量本地工具收纳盒的用户。 | Rust · 剪贴板 · 截图贴图 · JSON · 时间戳 · 密码生成 · 桌面应用 | [![Stars](https://img.shields.io/github/stars/zvae/devtools_hub?style=social)](https://github.com/zvae/devtools_hub/stargazers) | — | [投稿 #11](https://github.com/zvae/awesome-collection/issues/11) |
 
 <a id="category-4"></a>
 
