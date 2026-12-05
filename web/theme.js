@@ -19,17 +19,20 @@
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) { preference = read(); apply(); }
   });
-  document.addEventListener('DOMContentLoaded', () => {
+  // interactive 阶段已解析控件，不必等待目录模块下载完成。
+  document.addEventListener('readystatechange', () => {
     select = document.getElementById('theme');
-    if (!select) return;
-    select.value = preference;
-    select.addEventListener('change', () => {
-      preference = normalize(select.value);
-      try {
-        if (preference === 'system') localStorage.removeItem(key);
-        else localStorage.setItem(key, preference);
-      } catch { /* 存储不可用时仍可在当前页面切换。 */ }
-      apply();
-    });
+    if (select) select.value = preference;
+  });
+  // 提前委托事件，使控件在其余脚本仍加载时也能操作。
+  document.addEventListener('change', event => {
+    if (event.target?.id !== 'theme') return;
+    select = event.target;
+    preference = normalize(select.value);
+    try {
+      if (preference === 'system') localStorage.removeItem(key);
+      else localStorage.setItem(key, preference);
+    } catch { /* 存储不可用时仍可在当前页面切换。 */ }
+    apply();
   });
 })();

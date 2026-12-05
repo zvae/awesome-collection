@@ -4,13 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 
 const script = await readFile(new URL('../web/theme.js', import.meta.url), 'utf8');
-function browser({ saved = null, dark = false, blocked = false } = {}) {
+function browser({ saved = null, dark = false, blocked = false, ready = true } = {}) {
   const storage = new Map(saved === null ? [] : [['awesome-collection:theme', saved]]);
   const handlers = {};
   const dataset = {};
-  const select = { value: '', addEventListener: (_, fn) => { handlers.select = fn; } };
+  const select = { id: 'theme', value: 'system' };
   const system = { matches: dark, addEventListener: (_, fn) => { handlers.system = fn; } };
-  const document = { documentElement: { dataset }, getElementById: () => select, addEventListener: (_, fn) => { handlers.ready = fn; } };
+  const document = { documentElement: { dataset }, getElementById: () => select, addEventListener: (name, fn) => { handlers[name] = fn; } };
   const localStorage = {
     getItem: key => { if (blocked) throw new Error('blocked'); return storage.get(key) ?? null; },
     setItem: (key, value) => { if (blocked) throw new Error('blocked'); storage.set(key, value); },
@@ -19,9 +19,10 @@ function browser({ saved = null, dark = false, blocked = false } = {}) {
   runInNewContext(script, { document, localStorage, window: { matchMedia: () => system, addEventListener: (_, fn) => { handlers.storage = fn; } } });
   // 在 DOM ready 之前主题已生效。
   const initial = { ...dataset };
-  handlers.ready();
+  if (ready) handlers.readystatechange();
   return { dataset, initial, select, storage,
-    choose: value => { select.value = value; handlers.select(); },
+    choose: value => { select.value = value; handlers.change({ target: select }); },
+    ready: () => handlers.readystatechange(),
     os: value => { system.matches = value; handlers.system(); },
     sync: value => { if (value === null) storage.clear(); else storage.set('awesome-collection:theme', value); handlers.storage({ key: 'awesome-collection:theme' }); },
   };
@@ -35,6 +36,17 @@ test('首次访问默认跟随系统，并立即响应系统深浅色变化', ()
     page.os(!dark);
     assert.equal(page.dataset.colorScheme, dark ? 'light' : 'dark');
   }
+});
+test('目录模块未下载完成时即可选择主题，文档就绪后保持用户选择', () => {
+  const page = browser({ ready: false });
+  page.choose('dark');
+  assert.equal(page.dataset.colorScheme, 'dark');
+  assert.equal(page.storage.get('awesome-collection:theme'), 'dark');
+  page.ready();
+  assert.equal(page.select.value, 'dark');
+  const saved = browser({ saved: 'dark', ready: false });
+  saved.ready();
+  assert.equal(saved.select.value, 'dark');
 });
 test('手动选择记住偏好并覆盖系统，刷新可恢复；回到系统模式后恢复自动切换', () => {
   const page = browser();
