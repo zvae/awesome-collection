@@ -8,11 +8,13 @@
     try { return normalize(localStorage.getItem(key)); } catch { return 'system'; }
   };
   let preference = read();
-  let select;
+  const syncControls = () => {
+    for (const input of document.querySelectorAll('input[name="theme"]')) input.checked = input.value === preference;
+  };
   const apply = () => {
     root.dataset.theme = preference;
     root.dataset.colorScheme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-    if (select) select.value = preference;
+    syncControls();
   };
   apply();
   system.addEventListener('change', () => { if (preference === 'system') apply(); });
@@ -20,15 +22,11 @@
     if (event.key === key || event.key === null) { preference = read(); apply(); }
   });
   // interactive 阶段已解析控件，不必等待目录模块下载完成。
-  document.addEventListener('readystatechange', () => {
-    select = document.getElementById('theme');
-    if (select) select.value = preference;
-  });
+  document.addEventListener('readystatechange', syncControls);
   // 提前委托事件，使控件在其余脚本仍加载时也能操作。
   document.addEventListener('change', event => {
-    if (event.target?.id !== 'theme') return;
-    select = event.target;
-    preference = normalize(select.value);
+    if (event.target?.name !== 'theme' || event.target.type !== 'radio') return;
+    preference = normalize(event.target.value);
     try {
       if (preference === 'system') localStorage.removeItem(key);
       else localStorage.setItem(key, preference);

@@ -8,9 +8,10 @@ function browser({ saved = null, dark = false, blocked = false, ready = true } =
   const storage = new Map(saved === null ? [] : [['awesome-collection:theme', saved]]);
   const handlers = {};
   const dataset = {};
-  const select = { id: 'theme', value: 'system' };
+  const inputs = ['light', 'dark', 'system'].map(value => ({ name: 'theme', type: 'radio', value, checked: value === 'system' }));
   const system = { matches: dark, addEventListener: (_, fn) => { handlers.system = fn; } };
-  const document = { documentElement: { dataset }, getElementById: () => select, addEventListener: (name, fn) => { handlers[name] = fn; } };
+  let parsed = ready;
+  const document = { documentElement: { dataset }, querySelectorAll: () => parsed ? inputs : [], addEventListener: (name, fn) => { handlers[name] = fn; } };
   const localStorage = {
     getItem: key => { if (blocked) throw new Error('blocked'); return storage.get(key) ?? null; },
     setItem: (key, value) => { if (blocked) throw new Error('blocked'); storage.set(key, value); },
@@ -20,9 +21,10 @@ function browser({ saved = null, dark = false, blocked = false, ready = true } =
   // 在 DOM ready 之前主题已生效。
   const initial = { ...dataset };
   if (ready) handlers.readystatechange();
-  return { dataset, initial, select, storage,
-    choose: value => { select.value = value; handlers.change({ target: select }); },
-    ready: () => handlers.readystatechange(),
+  return { dataset, initial, storage,
+    selected: () => inputs.filter(input => input.checked).map(input => input.value),
+    choose: value => { parsed = true; const target = inputs.find(input => input.value === value); handlers.change({ target }); },
+    ready: () => { parsed = true; handlers.readystatechange(); },
     os: value => { system.matches = value; handlers.system(); },
     sync: value => { if (value === null) storage.clear(); else storage.set('awesome-collection:theme', value); handlers.storage({ key: 'awesome-collection:theme' }); },
   };
@@ -32,7 +34,7 @@ test('首次访问默认跟随系统，并立即响应系统深浅色变化', ()
     const page = browser({ dark });
     assert.equal(page.initial.theme, 'system');
     assert.equal(page.initial.colorScheme, dark ? 'dark' : 'light');
-    assert.equal(page.select.value, 'system');
+    assert.deepEqual(page.selected(), ['system']);
     page.os(!dark);
     assert.equal(page.dataset.colorScheme, dark ? 'light' : 'dark');
   }
@@ -43,10 +45,10 @@ test('目录模块未下载完成时即可选择主题，文档就绪后保持�
   assert.equal(page.dataset.colorScheme, 'dark');
   assert.equal(page.storage.get('awesome-collection:theme'), 'dark');
   page.ready();
-  assert.equal(page.select.value, 'dark');
+  assert.deepEqual(page.selected(), ['dark']);
   const saved = browser({ saved: 'dark', ready: false });
   saved.ready();
-  assert.equal(saved.select.value, 'dark');
+  assert.deepEqual(saved.selected(), ['dark']);
 });
 test('手动选择记住偏好并覆盖系统，刷新可恢复；回到系统模式后恢复自动切换', () => {
   const page = browser();
@@ -78,8 +80,8 @@ test('其他标签页更改或清除偏好后同步主题控件', () => {
   const page = browser();
   page.sync('dark');
   assert.equal(page.dataset.colorScheme, 'dark');
-  assert.equal(page.select.value, 'dark');
+  assert.deepEqual(page.selected(), ['dark']);
   page.sync(null);
   assert.equal(page.dataset.theme, 'system');
-  assert.equal(page.select.value, 'system');
+  assert.deepEqual(page.selected(), ['system']);
 });
