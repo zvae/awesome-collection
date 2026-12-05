@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeUrl, repositoryUrl } from '../web/directory.mjs';
+import { assertUniqueCollection } from './identity.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -12,6 +13,7 @@ export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), r
   collection ??= JSON.parse(await readFile(resolve(root, 'data/collection.json'), 'utf8'));
   if (repository && !/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('GITHUB_REPOSITORY 格式无效。');
   if (!Array.isArray(config.categories) || !Array.isArray(collection.entries)) throw new Error('分类或收藏数据格式无效。');
+  assertUniqueCollection(collection.entries);
   const entries = collection.entries.map(entry => {
     if (!config.categories.includes(entry.category)) throw new Error(`收藏 ${entry.id} 的分类无效。`);
     if (entry.repository && !repositoryUrl(entry)) throw new Error(`收藏 ${entry.id} 的仓库地址无效。`);
@@ -27,7 +29,7 @@ export async function buildSite({ root = ROOT, outDir = resolve(root, 'dist'), r
   const template = await readFile(resolve(root, 'web/index.html'), 'utf8');
   const index = template.replace(/\{\{(TITLE|DESCRIPTION)\}\}/g, (_, key) => html(key === 'TITLE' ? config.title : config.description));
   await writeFile(resolve(outDir, 'index.html'), index);
-  for (const filename of ['app.mjs', 'directory.mjs', 'styles.css', 'favicon.svg']) await copyFile(resolve(root, 'web', filename), resolve(outDir, filename));
+  for (const filename of ['app.mjs', 'directory.mjs', 'theme.js', 'styles.css', 'favicon.svg']) await copyFile(resolve(root, 'web', filename), resolve(outDir, filename));
   await writeFile(resolve(outDir, 'site-data.json'), `${JSON.stringify({ title: config.title, description: config.description, categories: config.categories, repository, entries }, null, 2)}\n`);
   await writeFile(resolve(outDir, '.nojekyll'), '');
   return { outDir, count: entries.length };

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="{{DESCRIPTION}}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://img.shields.io; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>{{TITLE}}</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -27,7 +28,10 @@
 
     <main id="main" class="main" tabindex="-1">
       <header class="page-header">
-        <div class="eyebrow"><span class="eyebrow-line"></span> A PERSONAL DIRECTORY</div>
+        <div class="header-top">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A PERSONAL DIRECTORY</div>
+          <div class="theme-control"><label for="theme">外观</label><select id="theme"><option value="system" selected>跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
+        </div>
         <div class="title-row"><h1 id="site-title">{{TITLE}}</h1><a id="submit-link" class="button primary" hidden target="_blank" rel="noopener noreferrer">推荐收藏 <span aria-hidden="true">＋</span></a></div>
         <p id="site-description" class="description">{{DESCRIPTION}}</p>
         <div class="stats" aria-label="收藏统计"><span><strong id="entry-count">—</strong> 项收藏</span><span><strong id="category-count">—</strong> 个分类</span><span><strong id="tag-count">—</strong> 个标签</span></div>

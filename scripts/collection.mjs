@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { starsBadgeUrl } from '../web/directory.mjs';
+import { previewKey, sameResource, assertUniqueCollection } from './identity.mjs';
 
 export const LABELS = {
   collection: ['5319e7', '收藏投稿'],
@@ -110,17 +111,10 @@ export function isMaintainer(login, owner, config) {
   return [owner, ...config.maintainers].some(x => x.toLowerCase() === String(login).toLowerCase());
 }
 const denied = issue => ['rejected', 'duplicate', 'removed'].some(x => hasLabel(issue, x));
-const previewKey = value => {
-  if (!value) return null;
-  const url = new URL(value);
-  url.hash = '';
-  return url.href.replace(/\/$/, '');
-};
 export function findDuplicate(entries, candidate, issueNumber) {
-  return entries.find(entry => entry.source?.issue !== issueNumber && (
-    (candidate.repository && entry.repository && String(candidate.repository.id) === String(entry.repository.id)) ||
-    (candidate.previewUrl && entry.previewUrl && previewKey(candidate.previewUrl) === previewKey(entry.previewUrl))
-  ));
+  return entries.find(entry =>
+    !(Number.isInteger(issueNumber) && issueNumber > 0 && entry.source?.issue === issueNumber) &&
+    sameResource(entry, candidate));
 }
 
 export function applyApprovalEvent(approvals, event, owner, config, now) {
@@ -145,10 +139,11 @@ export function removalTarget(entries, request) {
 }
 
 export function renderReadme(config, collection) {
+  assertUniqueCollection(collection.entries);
   const entries = collection.entries;
   const lines = [
     `# ${escapeMarkdown(config.title)}`, '', escapeMarkdown(config.description), '',
-    `共收藏 **${entries.length}** 项。通过 Issue 投稿，审核通过后自动更新。`, '',
+    `目前共收藏 **${entries.length}** 项。欢迎通过 Issue 投稿，审核通过后自动更新。`, '',
     '提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。', '',
     '移除入口：**Issues → New issue → 移除收藏**，填写现有地址和移除理由；审核通过后自动更新目录和网页。', '',
     `${config.siteUrl && /^https:\/\/[a-zA-Z0-9.-]+(?:\/[^\s<>]*)?$/.test(config.siteUrl) ? `[在线导航](<${config.siteUrl}>) · ` : ''}[使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)`, '',
@@ -221,13 +216,16 @@ export class GitHub {
 
 // prepare 仅执行 GET：先产出数据和计划，推送成功后才由 finalize 写入 Issue。
 export async function prepare({ config, collection, approvals, removals = {}, event = {}, eventName = event.issue ? 'issues' : 'schedule', repository, api, now = new Date().toISOString() }) {
+  assertUniqueCollection(collection.entries);
   collection = structuredClone(collection);
   approvals = structuredClone(approvals);
   removals = structuredClone(removals);
   const owner = repository.split('/')[0];
   const fullSync = ['schedule', 'workflow_dispatch'].includes(eventName);
   const incremental = eventName === 'issues';
-  const output = plan => ({ collection, approvals, removals, plan, readme: renderReadme(config, collection) });
+  const output = plan => {
+    return { collection, approvals, removals, plan, readme: renderReadme(config, collection) };
+  };
   if (incremental && !isRelevantIssueEvent(event)) return output([]);
   applyApprovalEvent(approvals, event, owner, config, now);
   const issues = new Map();
@@ -341,7 +339,7 @@ export async function prepare({ config, collection, approvals, removals = {}, ev
       result('duplicate', `该仓库或预览地址已经收录，${reference}。`);
       continue;
     }
-    const index = collection.entries.findIndex(x => x.source.issue === issue.number);
+    const index = collection.entries.findIndex(x => x.source?.issue === issue.number);
     const previous = collection.entries[index];
     const entry = {
       id: previous?.id ?? `issue-${issue.number}`,

@@ -61,7 +61,7 @@ test('网站仅导出收藏数据，不包含审核记录、投稿人或正文�
   assert.equal(data.entries[1].repository, null);
   assert.equal(data.repository, 'owner/list');
   assert.equal(data.entries[0].source, undefined);
-  assert.deepEqual((await readdir(outDir)).sort(), ['.nojekyll', 'app.mjs', 'directory.mjs', 'favicon.svg', 'index.html', 'site-data.json', 'styles.css'].sort());
+  assert.deepEqual((await readdir(outDir)).sort(), ['.nojekyll', 'app.mjs', 'directory.mjs', 'theme.js', 'favicon.svg', 'index.html', 'site-data.json', 'styles.css'].sort());
   assert.doesNotMatch(JSON.stringify(data), /secret-approval-hash|approvedBy|maintainers/);
 });
 test('空收藏可以生成真实空站，HTML 配置转义，不需要真实 GitHub 地址', async t => {

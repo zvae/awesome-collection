@@ -156,7 +156,7 @@ test('不能把收藏审批通过改标题复用成移除审批', async () => {
 test('两个地址指向不同条目时要求修正，不批量误删', async () => {
   const target = removal({ body: removeBody({ '预览地址': 'https://other.example.com/' }) });
   const state = seed();
-  state.collection.entries.push({ ...structuredClone(state.collection.entries[0]), id: 'other', repository: { ...metadata, id: 200, fullName: 'other/tool' }, previewUrl: 'https://other.example.com/' });
+  state.collection.entries.push({ ...structuredClone(state.collection.entries[0]), id: 'other', repository: { ...metadata, id: 200, fullName: 'other/tool' }, previewUrl: 'https://other.example.com/', source: { type: 'manual' } });
   const result = await run(new Api([target]), opened(target), state);
   assert.equal(result.collection.entries.length, 2);
   assert.equal(result.plan[0].status, 'needs-info');

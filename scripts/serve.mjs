@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 const port = Number(process.env.PORT ?? 4173);
 const base = process.env.PREVIEW_BASE ?? '/';
 if (!/^\/(?:[\w.-]+\/)*$/.test(base) || !Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT 或 PREVIEW_BASE 配置无效。');
-const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml' };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const server = createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);

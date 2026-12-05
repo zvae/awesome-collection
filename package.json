@@ -7,6 +7,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
+    "check:duplicates": "node scripts/check-duplicates.mjs",
     "build": "node scripts/collection.mjs render && node scripts/build-site.mjs",
     "build:site": "node scripts/build-site.mjs",
     "preview": "node scripts/serve.mjs"
