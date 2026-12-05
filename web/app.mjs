@@ -1,4 +1,4 @@
-import { allTags, entryTitle, filterEntries, normalizeState, repositoryUrl, safeUrl } from './directory.mjs';
+import { allTags, entryTitle, filterEntries, normalizeState, repositoryUrl, safeUrl, starsBadgeUrl } from './directory.mjs';
 
 const $ = id => document.getElementById(id);
 const node = (tag, className, text) => {
@@ -22,12 +22,14 @@ function externalLink(label, href, className = '') {
 
 function readState() {
   const params = new URL(location.href).searchParams;
-  return normalizeState({ query: params.get('q'), category: params.get('category'), tag: params.get('tag'), sort: params.get('sort') }, data.categories, tags.map(x => x[0]));
+  let preferredView;
+  try { preferredView = localStorage.getItem('awesome-collection:view'); } catch { /* 禁用存储时仍可切换。 */ }
+  return normalizeState({ query: params.get('q'), category: params.get('category'), tag: params.get('tag'), sort: params.get('sort'), view: params.get('view') ?? preferredView }, data.categories, tags.map(x => x[0]));
 }
 
 function writeState() {
   const url = new URL(location.href);
-  for (const [key, value] of [['q', state.query], ['category', state.category], ['tag', state.tag], ['sort', state.sort === 'recent' ? '' : state.sort]]) {
+  for (const [key, value] of [['q', state.query], ['category', state.category], ['tag', state.tag], ['sort', state.sort === 'recent' ? '' : state.sort], ['view', state.view]]) {
     if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
   }
   history.replaceState(null, '', url);
@@ -35,6 +37,9 @@ function writeState() {
 
 function choose(changes) {
   state = { ...state, ...changes };
+  if (changes.view) {
+    try { localStorage.setItem('awesome-collection:view', state.view); } catch { /* URL 仍保留选择。 */ }
+  }
   writeState();
   render();
 }
@@ -69,6 +74,40 @@ function renderTags() {
   $('tags').replaceChildren(fragment);
 }
 
+function starsBadge(entry) {
+  const href = repositoryUrl(entry);
+  const src = starsBadgeUrl(entry);
+  if (!href || !src) return node('span', 'stars-empty', '—');
+  const link = externalLink('', `${href}/stargazers`, 'stars-badge');
+  link.setAttribute('aria-label', `查看 ${entryTitle(entry)} 的 GitHub Stars`);
+  const image = node('img');
+  image.alt = `${entryTitle(entry)} 的 Stars（动态徽章）`;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.referrerPolicy = 'no-referrer';
+  image.height = 20;
+  image.addEventListener('error', () => {
+    const fallback = node('span', 'stars-fallback', `★ ${Intl.NumberFormat('zh-CN').format(entry.repository.stars ?? 0)}`);
+    fallback.title = '徽章暂不可用，显示最近同步的 Star 数量';
+    image.replaceWith(fallback);
+  }, { once: true });
+  image.src = src;
+  link.append(image);
+  return link;
+}
+
+function entryTags(entry, className = 'card-tags') {
+  const list = node('div', className);
+  for (const tag of entry.tags) {
+    const button = node('button', `card-tag${tag === '观察中' ? ' watch-tag' : ''}`, tag);
+    button.type = 'button';
+    button.setAttribute('aria-label', `筛选标签：${tag}`);
+    button.addEventListener('click', () => choose({ tag }));
+    list.append(button);
+  }
+  return list;
+}
+
 function renderCard(entry) {
   const article = node('article', 'card');
   const top = node('div', 'card-top');
@@ -80,21 +119,13 @@ function renderCard(entry) {
   heading.append(node('h3', '', entryTitle(entry)), node('span', 'entry-kind', repoLink ? 'GITHUB REPOSITORY' : 'WEBSITE & TOOL'));
   top.append(icon, heading, node('span', 'category-chip', entry.category));
   article.append(top, node('p', 'card-reason', entry.reason));
-  const tagList = node('div', 'card-tags');
-  for (const tag of entry.tags) {
-    const button = node('button', `card-tag${tag === '观察中' ? ' watch-tag' : ''}`, tag);
-    button.type = 'button';
-    button.setAttribute('aria-label', `筛选标签：${tag}`);
-    button.addEventListener('click', () => choose({ tag }));
-    tagList.append(button);
-  }
-  article.append(tagList);
+  article.append(entryTags(entry));
   if (entry.repository?.available === false) article.append(node('p', 'entry-warning', '仓库当前不可访问'));
   else if (entry.repository?.archived) article.append(node('p', 'entry-warning', '仓库已归档'));
   const bottom = node('div', 'card-bottom');
   const meta = node('div', 'entry-meta');
   if (repoLink) {
-    meta.append(node('span', '', `★ ${Intl.NumberFormat('zh-CN', { notation: 'compact', maximumFractionDigits: 1 }).format(entry.repository.stars ?? 0)}`));
+    meta.append(starsBadge(entry));
     if (entry.repository.language) meta.append(node('span', '', entry.repository.language));
   } else meta.append(node('span', '', '在线网站'));
   const date = new Date(entry.addedAt);
@@ -111,6 +142,32 @@ function renderCard(entry) {
   return article;
 }
 
+function renderRow(entry) {
+  const row = node('tr');
+  const project = node('th', 'table-project');
+  project.scope = 'row';
+  const repo = repositoryUrl(entry);
+  const preview = safeUrl(entry.previewUrl);
+  const title = entryTitle(entry);
+  project.append(repo || preview ? externalLink(title, repo || preview) : node('span', '', title));
+  if (entry.repository?.language) project.append(node('small', 'table-language', entry.repository.language));
+  if (entry.repository?.available === false) project.append(node('small', 'table-warning', '仓库当前不可访问'));
+  else if (entry.repository?.archived) project.append(node('small', 'table-warning', '仓库已归档'));
+  const category = node('td', 'table-category', entry.category);
+  const reason = node('td', 'table-reason', entry.reason);
+  const labels = node('td', 'table-tags');
+  labels.append(entry.tags.length ? entryTags(entry, 'table-tag-list') : node('span', 'table-muted', '—'));
+  const stars = node('td', 'table-stars');
+  stars.append(starsBadge(entry));
+  const links = node('td', 'table-links');
+  const actions = node('div', 'card-links');
+  if (repo) actions.append(externalLink('仓库', repo));
+  if (preview) actions.append(externalLink('预览', preview));
+  links.append(actions);
+  row.append(project, category, reason, labels, stars, links);
+  return row;
+}
+
 function render() {
   const entries = filterEntries(data.entries, state);
   // 分类、标签控件只在选中状态变化时重建，避免搜索输入导致焦点丢失。
@@ -123,7 +180,15 @@ function render() {
   const filters = [state.query && `搜索：${state.query}`, state.category, state.tag && `标签：${state.tag}`].filter(Boolean);
   $('active-filters').hidden = !filters.length;
   $('filter-summary').textContent = filters.join(' · ');
-  $('cards').replaceChildren(...entries.map(renderCard));
+  const tableMode = state.view === 'table';
+  $('view-cards').setAttribute('aria-pressed', String(!tableMode));
+  $('view-table').setAttribute('aria-pressed', String(tableMode));
+  // 只挂载当前视图，避免两套徽章同时请求或被屏幕阅读器重复读取。
+  $('cards').replaceChildren(...(tableMode ? [] : entries.map(renderCard)));
+  $('table-body').replaceChildren(...(tableMode ? entries.map(renderRow) : []));
+  $('cards').hidden = tableMode || !entries.length;
+  $('table-view').hidden = !tableMode || !entries.length;
+  $('table-hint').hidden = !tableMode || !entries.length;
   $('cards').setAttribute('aria-busy', 'false');
   $('empty').hidden = entries.length > 0;
   const isFiltered = data.entries.length > 0 || filters.length > 0;
@@ -160,6 +225,8 @@ async function initialize() {
   render();
   $('search').addEventListener('input', event => choose({ query: event.target.value }));
   $('sort').addEventListener('change', event => choose({ sort: event.target.value }));
+  $('view-cards').addEventListener('click', () => choose({ view: 'cards' }));
+  $('view-table').addEventListener('click', () => choose({ view: 'table' }));
   const reset = () => choose({ query: '', category: '', tag: '' });
   $('clear').addEventListener('click', reset);
   $('empty-reset').addEventListener('click', reset);

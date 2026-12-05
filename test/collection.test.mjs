@@ -282,3 +282,24 @@ test('定时刷新手动收录仓库保留个人说明和标签', async () => {
   assert.deepEqual(result.collection.entries[0].tags, ['观察中']);
   assert.equal(result.collection.entries[0].reason, first.collection.entries[0].reason);
 });
+
+test('README 分类表格保留导航、来源和动态 Stars，特殊字符不破坏列结构', async () => {
+  const target = issue({ user: { login: 'owner' }, body: body({ '推荐理由（说明）': 'A | B <script>text</script>', '预览地址': 'https://example.com/?q=a|b', '标签': '开发|测试, 观察中' }) });
+  const result = await run([target]);
+  assert.match(result.readme, /\| 项目 \| 推荐理由（说明） \| 标签 \| Stars \| 预览 \| 来源 \|/);
+  assert.match(result.readme, /#category-1/);
+  assert.match(result.readme, /img\.shields\.io\/github\/stars\/example\/tool\?style=social/);
+  assert.doesNotMatch(result.readme, /⭐ 10|<script>/);
+  assert.match(result.readme, /&lt;script&gt;/);
+  assert.match(result.readme, /q=a%7Cb/);
+  assert.match(result.readme, /投稿 #1/);
+  const row = result.readme.split('\n').find(line => line.startsWith('| [example/tool]'));
+  assert.equal(row.split(/(?<!\\)\|/).length, 8);
+});
+
+test('纯预览地址的 README 表格不显示伪造的仓库或 Stars', async () => {
+  const target = issue({ user: { login: 'owner' }, body: body({ '仓库地址': '', '预览地址': 'https://website.example.com' }) });
+  const result = await run([target]);
+  assert.match(result.readme, /\| \[website\.example\.com\]/);
+  assert.doesNotMatch(result.readme, /img\.shields\.io/);
+});

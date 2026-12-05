@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { starsBadgeUrl } from '../web/directory.mjs';
 
 export const LABELS = {
   collection: ['5319e7', '收藏投稿'],
@@ -114,6 +115,7 @@ export function renderReadme(config, collection) {
     `共收藏 **${entries.length}** 项。通过 Issue 投稿，审核通过后自动更新。`, '',
     '提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。', '',
     `${config.siteUrl && /^https:\/\/[a-zA-Z0-9.-]+(?:\/[^\s<>]*)?$/.test(config.siteUrl) ? `[在线导航](<${config.siteUrl}>) · ` : ''}[使用与部署](docs/SETUP.md) · [网页部署](docs/PAGES.md) · [审核规则](docs/MODERATION.md) · [原始数据](data/collection.json)`, '',
+    'Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-stars)，数量可能有缓存延迟。', '',
     '<!-- 本文件由 npm run build 自动生成，请修改 config.json 或 data/collection.json。 -->', '',
     '## 分类目录', '',
     ...config.categories.map((name, i) => `- [${escapeMarkdown(name)}](#category-${i + 1})（${entries.filter(x => x.category === name).length}）`), '',
@@ -122,21 +124,21 @@ export function renderReadme(config, collection) {
     lines.push(`<a id="category-${i + 1}"></a>`, '', `## ${escapeMarkdown(category)}`, '');
     const items = entries.filter(x => x.category === category).sort((a, b) => a.addedAt.localeCompare(b.addedAt) || a.id.localeCompare(b.id));
     if (!items.length) lines.push('暂无收藏。', '');
+    else lines.push('| 项目 | 推荐理由（说明） | 标签 | Stars | 预览 | 来源 |', '| --- | --- | --- | --- | --- | --- |');
     for (const entry of items) {
       const title = entry.repository?.fullName ?? new URL(entry.previewUrl).hostname;
-      const links = [];
-      if (entry.repository) links.push(`[仓库](https://github.com/${entry.repository.fullName})`);
-      if (entry.previewUrl) links.push(`[预览](<${entry.previewUrl.replace(/</g, '%3C').replace(/>/g, '%3E')}>)`);
-      lines.push(`### ${escapeMarkdown(title)}`, '', links.join(' · '), '', escapeMarkdown(entry.reason), '');
-      if (entry.tags.length) lines.push(`标签：${entry.tags.map(escapeMarkdown).join(' · ')}`, '');
-      if (entry.repository) {
-        const repo = entry.repository;
-        lines.push(`⭐ ${repo.stars} · ${escapeMarkdown(repo.language ?? '未标注语言')}${repo.archived ? ' · 已归档' : ''}${repo.available === false ? ' · 仓库当前不可访问' : ''}`, '');
-      }
+      const url = value => value.replace(/</g, '%3C').replace(/>/g, '%3E').replace(/\|/g, '%7C');
+      const projectUrl = entry.repository ? `https://github.com/${entry.repository.fullName}` : entry.previewUrl;
+      const status = entry.repository?.available === false ? '（仓库不可访问）' : entry.repository?.archived ? '（已归档）' : '';
+      const project = `[${escapeMarkdown(title)}](<${url(projectUrl)}>)${status}`;
+      const preview = entry.previewUrl ? `[预览](<${url(entry.previewUrl)}>)` : '—';
+      const badge = starsBadgeUrl(entry);
+      const stars = badge ? `[![Stars](${badge})](https://github.com/${entry.repository.fullName}/stargazers)` : '—';
       const source = Number.isInteger(entry.source?.issue) && entry.source.issue > 0
         ? `[投稿 #${entry.source.issue}](${entry.source.url})` : '手动收录';
-      lines.push(`收录于 ${entry.addedAt.slice(0, 10)} · ${source}`, '');
+      lines.push(`| ${project} | ${escapeMarkdown(entry.reason)} | ${entry.tags.map(escapeMarkdown).join(' · ') || '—'} | ${stars} | ${preview} | ${source} |`);
     }
+    if (items.length) lines.push('');
   });
   return `${lines.join('\n').trimEnd()}\n`;
 }

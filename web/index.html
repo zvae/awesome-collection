@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="{{DESCRIPTION}}">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://img.shields.io; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>{{TITLE}}</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -39,9 +39,11 @@
       </section>
 
       <section class="results" aria-labelledby="results-title">
-        <div class="results-bar"><div><h2 id="results-title">全部收藏</h2><span id="result-count" class="result-count" role="status" aria-live="polite">正在整理收藏…</span></div><label class="sort-label" for="sort"><span class="sr-only">排序方式</span><select id="sort"><option value="recent">最近收录</option><option value="stars">最多 Stars</option><option value="name">名称排序</option></select></label></div>
+        <div class="results-bar"><div class="results-heading"><h2 id="results-title">全部收藏</h2><span id="result-count" class="result-count" role="status" aria-live="polite">正在整理收藏…</span></div><div class="results-controls"><div class="view-switch" role="group" aria-label="展示方式"><button id="view-cards" type="button" aria-pressed="true" aria-controls="cards">卡片</button><button id="view-table" type="button" aria-pressed="false" aria-controls="table-view">表格</button></div><label class="sort-label" for="sort"><span class="sr-only">排序方式</span><select id="sort" title="Stars 排序依据最近同步的数据"><option value="recent">最近收录</option><option value="stars">最多 Stars</option><option value="name">名称排序</option></select></label></div></div>
         <div id="active-filters" class="active-filters" hidden><span id="filter-summary"></span><button id="clear" type="button" class="text-button">清除筛选</button></div>
         <div id="cards" class="card-grid" aria-busy="true"></div>
+        <p id="table-hint" class="table-hint" hidden>左右滑动可查看完整表格。</p>
+        <div id="table-view" class="table-wrap" role="region" aria-label="收藏表格" tabindex="0" hidden><table class="collection-table"><caption class="sr-only">收藏列表，支持页面上方的搜索、分类、标签筛选及排序。</caption><thead><tr><th scope="col">项目</th><th scope="col">分类</th><th scope="col">推荐理由（说明）</th><th scope="col">标签</th><th scope="col">Stars</th><th scope="col">链接</th></tr></thead><tbody id="table-body"></tbody></table></div>
         <div id="empty" class="empty" hidden><div class="empty-art" aria-hidden="true"><span>＋</span></div><h3 id="empty-title">收藏夹准备好了</h3><p id="empty-description">把第一个值得留下的发现，放进来吧。</p><button id="empty-reset" type="button" class="button secondary" hidden>查看全部收藏</button><a id="empty-submit" class="button secondary" hidden target="_blank" rel="noopener noreferrer">推荐第一项收藏</a><button id="retry" type="button" class="button secondary" hidden>重新加载</button></div>
       </section>
       <footer><span>好工具值得收藏，好的发现值得分享。</span><span>精心挑选 · 持续更新</span></footer>

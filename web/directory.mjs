@@ -1,4 +1,5 @@
 export const SORTS = ['recent', 'stars', 'name'];
+export const VIEWS = ['cards', 'table'];
 
 export function safeUrl(value) {
   try {
@@ -10,6 +11,10 @@ export function safeUrl(value) {
 export function repositoryUrl(entry) {
   const name = entry.repository?.fullName;
   return /^[\w.-]+\/[\w.-]+$/.test(name ?? '') ? `https://github.com/${name}` : null;
+}
+
+export function starsBadgeUrl(entry) {
+  return repositoryUrl(entry) ? `https://img.shields.io/github/stars/${entry.repository.fullName}?style=social` : null;
 }
 
 export function entryTitle(entry) {
@@ -30,6 +35,7 @@ export function normalizeState(state, categories, tags) {
     category: categories.includes(state.category) ? state.category : '',
     tag: tags.includes(state.tag) ? state.tag : '',
     sort: SORTS.includes(state.sort) ? state.sort : 'recent',
+    view: VIEWS.includes(state.view) ? state.view : 'cards',
   };
 }
 

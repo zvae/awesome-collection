@@ -4,7 +4,7 @@ import { readFile, readdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join, sep } from 'node:path';
 import { buildSite } from '../scripts/build-site.mjs';
-import { allTags, entryTitle, filterEntries, normalizeState, repositoryUrl, safeUrl } from '../web/directory.mjs';
+import { allTags, entryTitle, filterEntries, normalizeState, repositoryUrl, safeUrl, starsBadgeUrl } from '../web/directory.mjs';
 
 const config = { title: '我的收藏', description: '开源工具与网站', categories: ['开发工具', '学习资源'] };
 const entries = [
@@ -12,7 +12,7 @@ const entries = [
   { id: 'issue-2', repository: null, previewUrl: 'https://learn.example.com/#/start', category: '学习资源', reason: '学习 JavaScript', tags: ['免费'], addedAt: '2026-12-03T01:00:00Z', source: { issue: 2 } },
   { id: 'issue-3', repository: { id: 30, fullName: 'example/Beta', language: 'Python', stars: 500 }, previewUrl: null, category: '开发工具', reason: '自动化处理文件', tags: ['开源', '自动化'], addedAt: '2026-12-02T01:00:00Z', source: { issue: 3 } },
 ];
-const state = { query: '', category: '', tag: '', sort: 'recent' };
+const state = { query: '', category: '', tag: '', sort: 'recent', view: 'cards' };
 async function temporary(t) {
   const base = resolve(tmpdir());
   const path = await mkdtemp(join(base, 'awesome-pages-'));
@@ -42,7 +42,7 @@ test('最近、Stars、名称排序正确，纯网站条目可参与排序且不
 test('统计标签去重且保留中文，链接筛选条件可规范化恢复', () => {
   const tags = allTags(entries);
   assert.equal(tags.find(x => x[0] === '自动化')[1], 2);
-  assert.deepEqual(normalizeState({ query: '自动化', category: '开发工具', tag: '开源', sort: 'stars' }, config.categories, tags.map(x => x[0])), { query: '自动化', category: '开发工具', tag: '开源', sort: 'stars' });
+  assert.deepEqual(normalizeState({ query: '自动化', category: '开发工具', tag: '开源', sort: 'stars' }, config.categories, tags.map(x => x[0])), { query: '自动化', category: '开发工具', tag: '开源', sort: 'stars', view: 'cards' });
   assert.deepEqual(normalizeState({ category: '旧分类', tag: '不存在', sort: 'random' }, config.categories, []), state);
 });
 test('危险协议和带凭据链接不可点击；预览地址保留 SPA 路由', () => {
@@ -105,4 +105,18 @@ test('本地构建使用配置的真实仓库地址，也可显式隐藏仓库�
   } finally {
     if (envValue === undefined) delete process.env.GITHUB_REPOSITORY; else process.env.GITHUB_REPOSITORY = envValue;
   }
+});
+
+test('切换视图不改变筛选排序结果，分享状态可恢复表格视图', () => {
+  const shared = normalizeState({ query: '自动化', category: '开发工具', tag: '开源', sort: 'stars', view: 'table' }, config.categories, allTags(entries).map(x => x[0]));
+  assert.equal(shared.view, 'table');
+  assert.deepEqual(filterEntries(entries, shared), filterEntries(entries, { ...shared, view: 'cards' }));
+  assert.equal(normalizeState({ view: 'unknown' }, config.categories, []).view, 'cards');
+});
+
+test('动态徽章只为有效 GitHub 仓库生成，不将纯网站或坏路径作为徽章请求', () => {
+  assert.equal(starsBadgeUrl(entries[0]), 'https://img.shields.io/github/stars/example/Alpha?style=social');
+  assert.equal(starsBadgeUrl(entries[1]), null);
+  assert.equal(starsBadgeUrl({ repository: { fullName: 'owner/repo?token=bad' } }), null);
+  assert.equal(starsBadgeUrl({ repository: { fullName: 'https://evil.example' } }), null);
 });
