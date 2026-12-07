@@ -151,6 +151,38 @@
       }
     },
     {
+      "id": "issue-12",
+      "repository": {
+        "id": 1415551131,
+        "fullName": "Ray-lea/Argus",
+        "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+        "stars": 7287,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://argustask.com/",
+      "category": "效率工具",
+      "reason": "Rust + GPUI Kit 构建的原生 Windows 任务管理器，提供进程树及 CPU、内存、磁盘、网络、GPU 实时监控，支持性能历史回溯、查找文件占用、查看端口连接，以及管理服务和启动项；还可通过 MCP 向 AI 客户端提供只读系统信息。适合替代系统任务管理器、排查资源占用与系统卡顿。",
+      "tags": [
+        "Rust",
+        "Windows",
+        "任务管理",
+        "系统监控",
+        "进程管理",
+        "GPUI",
+        "MCP",
+        "桌面应用"
+      ],
+      "addedAt": "2026-12-07T02:47:03.133Z",
+      "source": {
+        "issue": 12,
+        "url": "https://github.com/zvae/awesome-collection/issues/12",
+        "author": "zvae",
+        "bodyHash": "618beadf1b9ac3b4b68a1e99fb0a29bd657a5ce8632ee4919245a03831b84f8d"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,
