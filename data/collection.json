@@ -7,7 +7,7 @@
         "id": 110446844,
         "fullName": "marktext/marktext",
         "description": "📝A simple and elegant markdown editor, available for Linux, macOS and Windows.",
-        "stars": 64696,
+        "stars": 64723,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -35,7 +35,7 @@
         "id": 1204488303,
         "fullName": "zhitongblog/solomd",
         "description": "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.",
-        "stars": 1844,
+        "stars": 1864,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -64,7 +64,7 @@
         "id": 1449695486,
         "fullName": "gelenmedya/rustyfiles",
         "description": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
-        "stars": 3892,
+        "stars": 4168,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -95,7 +95,7 @@
         "id": 1296111192,
         "fullName": "feigeCode/navop",
         "description": "Native desktop workspace for databases, servers, and AI — built with Rust and GPUI. No WebView, no Electron. MySQL, PostgreSQL, Redis, MongoDB, SSH/SFTP, terminals, remote desktop, and AI agents in one window. Focused Navop Shell and Navop Data editions available.",
-        "stars": 2328,
+        "stars": 2344,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -156,7 +156,7 @@
         "id": 1415551131,
         "fullName": "Ray-lea/Argus",
         "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-        "stars": 7287,
+        "stars": 7770,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -188,7 +188,7 @@
         "id": 720999514,
         "fullName": "kunkundi/crossdesk",
         "description": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
-        "stars": 11932,
+        "stars": 12241,
         "language": "C++",
         "archived": false,
         "available": true
@@ -215,7 +215,7 @@
         "id": 872119017,
         "fullName": "D4Vinci/Scrapling",
         "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
-        "stars": 108219,
+        "stars": 108365,
         "language": "Python",
         "archived": false,
         "available": true
@@ -242,7 +242,7 @@
         "id": 1078209382,
         "fullName": "ivankovic/omnidiff",
         "description": "Fast, robust, accurate diffing ",
-        "stars": 1584,
+        "stars": 1589,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -269,7 +269,7 @@
         "id": 1162410458,
         "fullName": "Thysrael/Horizon",
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
-        "stars": 15731,
+        "stars": 15761,
         "language": "Python",
         "archived": false,
         "available": true
@@ -296,7 +296,7 @@
         "id": 1267485499,
         "fullName": "vorssaint/vorssaint-utils",
         "description": "Free and open-source macOS menu bar toolkit.",
-        "stars": 37661,
+        "stars": 37897,
         "language": "Swift",
         "archived": false,
         "available": true
@@ -322,7 +322,7 @@
         "id": 1316470719,
         "fullName": "hypit-ai/hypit",
         "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
-        "stars": 32539,
+        "stars": 32652,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -349,7 +349,7 @@
         "id": 1326564974,
         "fullName": "orbien-org/orbien",
         "description": "A lightweight high-performance tunneling tool (~5 MB binary) for exposing local services to the public internet. Supports multiple transport and application protocols, with a pure-Rust cross-platform desktop client and server web UI.",
-        "stars": 1618,
+        "stars": 1624,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -376,7 +376,7 @@
         "id": 1353927715,
         "fullName": "ch6vip/novel-sound",
         "description": "「什锦铺」免费开源的内容聚合客户端：小说、短剧、漫剧、听书、漫画一站搞定 | Flutter UI + Rust 核心 | Android / Windows / Linux | 无广告",
-        "stars": 1964,
+        "stars": 1981,
         "language": "Dart",
         "archived": false,
         "available": true
@@ -430,7 +430,7 @@
         "id": 1373614120,
         "fullName": "robbietilton/Compositor",
         "description": "The Photoshop alternative for Mac",
-        "stars": 19046,
+        "stars": 19064,
         "language": "Swift",
         "archived": false,
         "available": true
@@ -456,7 +456,7 @@
         "id": 1440956372,
         "fullName": "storytold/craft-anything",
         "description": "Craft Anything: understand how any software works, and craft your own.",
-        "stars": 49317,
+        "stars": 49788,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -483,7 +483,7 @@
         "id": 1445237330,
         "fullName": "DEEIX-AI/Winc",
         "description": "Winc is a desktop editor built with Rust and its own rendering engine. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
-        "stars": 2397,
+        "stars": 2537,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -509,7 +509,7 @@
         "id": 1465096154,
         "fullName": "onekb/OpenUU",
         "description": "",
-        "stars": 718,
+        "stars": 1272,
         "language": "Swift",
         "archived": false,
         "available": true
