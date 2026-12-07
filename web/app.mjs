@@ -74,6 +74,42 @@ function renderTags() {
   $('tags').replaceChildren(fragment);
 }
 
+function initializeTagDisclosure() {
+  const list = $('tags');
+  const toggle = $('tags-toggle');
+  const buttons = [...list.querySelectorAll('button')];
+  let expanded = false;
+  let frame;
+  const update = () => {
+    const focused = document.activeElement;
+    for (const button of buttons) button.hidden = false;
+    toggle.hidden = true;
+    const limit = Number(getComputedStyle(list).getPropertyValue('--tag-rows')) || 2;
+    const rows = () => [...new Set(buttons.map(button => button.offsetTop))];
+    if (rows().length <= limit) expanded = false;
+    else {
+      toggle.hidden = false;
+      // 预留展开按钮的宽度后再测量；整行隐藏，避免裁切标签或留下不可见的 Tab 焦点。
+      const lastTop = rows()[limit - 1];
+      const overflow = buttons.filter(button => button.offsetTop > lastTop);
+      if (!expanded) for (const button of overflow) button.hidden = true;
+      toggle.setAttribute('aria-label', expanded ? '收起标签' : `展开其余 ${overflow.length} 个标签`);
+      if (focused === toggle || overflow.includes(focused) && !expanded) toggle.focus({ preventScroll: true });
+    }
+    toggle.setAttribute('aria-expanded', String(expanded));
+    $('tags-toggle-label').textContent = expanded ? '收起' : '展开';
+  };
+  toggle.addEventListener('click', () => { expanded = !expanded; update(); });
+  update();
+  let width;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === width) return;
+    width = entry.contentRect.width;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(update);
+  }).observe(list.parentElement);
+}
+
 function starsBadge(entry) {
   const href = repositoryUrl(entry);
   const src = starsBadgeUrl(entry);
@@ -217,13 +253,16 @@ async function initialize() {
       $(id).href = `${repository}/issues/new?template=collect.yml`;
       $(id).hidden = false;
     }
-    $('repository-link').href = repository;
-    $('repository-link').hidden = false;
+    for (const id of ['repository-link', 'header-repository-link']) {
+      $(id).href = repository;
+      $(id).hidden = false;
+    }
     $('remove-link').href = `${repository}/issues/new?template=remove.yml`;
     $('remove-link').hidden = false;
   }
   renderCategories();
   renderTags();
+  initializeTagDisclosure();
   render();
   $('search').addEventListener('input', event => choose({ query: event.target.value }));
   $('sort').addEventListener('change', event => choose({ sort: event.target.value }));
