@@ -183,6 +183,38 @@
       }
     },
     {
+      "id": "issue-13",
+      "repository": {
+        "id": 1455066549,
+        "fullName": "ZiChuanLan/freebie-radar",
+        "description": "白嫖与资讯资源聚合雷达：100+个源定时采集 + AI 二审过滤假福利 + 获取方式分级隔离抽奖/试用/推广 + Telegram 即时推送",
+        "stars": 5124,
+        "language": "TypeScript",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://radar.zichuanlan.top/",
+      "category": "效率工具",
+      "reason": "可自托管的福利与资讯聚合工具，定时采集开发者社区、游戏平台、GitHub、Reddit、Telegram 和 RSS 等来源，通过规则初筛、AI 语义审核与跨源去重，将免费资源、限时优惠、开源项目和新闻分类展示，并按关键词、类别等条件推送到 Telegram。支持 Docker 部署，适合集中追踪软件限免、游戏福利及技术资讯，减少逐站浏览和无关信息干扰。",
+      "tags": [
+        "自托管",
+        "信息聚合",
+        "AI",
+        "自动化",
+        "RSS",
+        "Telegram",
+        "限免",
+        "Docker"
+      ],
+      "addedAt": "2026-12-08T06:33:13.786Z",
+      "source": {
+        "issue": 13,
+        "url": "https://github.com/zvae/awesome-collection/issues/13",
+        "author": "zvae",
+        "bodyHash": "4186c7f009a3f2d52a1035a758a0cd9e29e3cc58e232b22baa9a2a523ec6fe56"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,

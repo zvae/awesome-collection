@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-目前共收藏 **19** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
+目前共收藏 **20** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -18,7 +18,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 
 - [AI 与大模型](#category-1)（3）
 - [开发工具](#category-2)（4）
-- [效率工具](#category-3)（8）
+- [效率工具](#category-3)（9）
 - [网站与设计](#category-4)（1）
 - [数据处理](#category-5)（2）
 - [学习资源](#category-6)（0）
@@ -59,6 +59,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [gelenmedya/rustyfiles](<https://github.com/gelenmedya/rustyfiles>) | Rust 编写的 Windows / macOS 文件管理器，作为资源管理器与 Finder 的替代品；支持标签页、双栏、把压缩包当文件夹浏览、空格键快速预览，基于 GPUI 做 GPU 加速渲染，主打大目录下不冻结。适合嫌系统自带文件管理器功能太少、希望文件浏览更快更顺手的桌面用户。 | Rust · 文件管理 · 双栏 · 标签页 · 桌面应用 · Windows · macOS | [![Stars](https://img.shields.io/github/stars/gelenmedya/rustyfiles?style=social)](https://github.com/gelenmedya/rustyfiles/stargazers) | [预览](<https://rustyfiles.com/>) | [投稿 #9](https://github.com/zvae/awesome-collection/issues/9) |
 | [zvae/devtools\_hub](<https://github.com/zvae/devtools_hub>) | Rust + egui 编写的桌面小工具集，覆盖 macOS 与 Windows：剪贴板历史管理、文件搜索、JSON 编辑与格式化、时间戳转换、随机密码生成、Base64 / URL / UTF-8 编解码，以及截屏标注与贴图；还参照 uTools 做了鼠标中键快捷面板，选中 JSON 或时间戳后按中键即可带入对应工具。适合想要一个轻量本地工具收纳盒的用户。 | Rust · 剪贴板 · 截图贴图 · JSON · 时间戳 · 密码生成 · 桌面应用 | [![Stars](https://img.shields.io/github/stars/zvae/devtools_hub?style=social)](https://github.com/zvae/devtools_hub/stargazers) | — | [投稿 #11](https://github.com/zvae/awesome-collection/issues/11) |
 | [Ray-lea/Argus](<https://github.com/Ray-lea/Argus>) | Rust + GPUI Kit 构建的原生 Windows 任务管理器，提供进程树及 CPU、内存、磁盘、网络、GPU 实时监控，支持性能历史回溯、查找文件占用、查看端口连接，以及管理服务和启动项；还可通过 MCP 向 AI 客户端提供只读系统信息。适合替代系统任务管理器、排查资源占用与系统卡顿。 | Rust · Windows · 任务管理 · 系统监控 · 进程管理 · GPUI · MCP · 桌面应用 | [![Stars](https://img.shields.io/github/stars/Ray-lea/Argus?style=social)](https://github.com/Ray-lea/Argus/stargazers) | [预览](<https://argustask.com/>) | [投稿 #12](https://github.com/zvae/awesome-collection/issues/12) |
+| [ZiChuanLan/freebie-radar](<https://github.com/ZiChuanLan/freebie-radar>) | 可自托管的福利与资讯聚合工具，定时采集开发者社区、游戏平台、GitHub、Reddit、Telegram 和 RSS 等来源，通过规则初筛、AI 语义审核与跨源去重，将免费资源、限时优惠、开源项目和新闻分类展示，并按关键词、类别等条件推送到 Telegram。支持 Docker 部署，适合集中追踪软件限免、游戏福利及技术资讯，减少逐站浏览和无关信息干扰。 | 自托管 · 信息聚合 · AI · 自动化 · RSS · Telegram · 限免 · Docker | [![Stars](https://img.shields.io/github/stars/ZiChuanLan/freebie-radar?style=social)](https://github.com/ZiChuanLan/freebie-radar/stargazers) | [预览](<https://radar.zichuanlan.top/>) | [投稿 #13](https://github.com/zvae/awesome-collection/issues/13) |
 
 <a id="category-4"></a>
 
