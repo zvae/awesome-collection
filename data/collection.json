@@ -7,7 +7,7 @@
         "id": 110446844,
         "fullName": "marktext/marktext",
         "description": "📝A simple and elegant markdown editor, available for Linux, macOS and Windows.",
-        "stars": 64755,
+        "stars": 64845,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -35,7 +35,7 @@
         "id": 1204488303,
         "fullName": "zhitongblog/solomd",
         "description": "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.",
-        "stars": 1877,
+        "stars": 1899,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -64,7 +64,7 @@
         "id": 1449695486,
         "fullName": "gelenmedya/rustyfiles",
         "description": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
-        "stars": 4494,
+        "stars": 5648,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -95,7 +95,7 @@
         "id": 1296111192,
         "fullName": "feigeCode/navop",
         "description": "Native desktop workspace for databases, servers, and AI — built with Rust and GPUI. No WebView, no Electron. MySQL, PostgreSQL, Redis, MongoDB, SSH/SFTP, terminals, remote desktop, and AI agents in one window. Focused Navop Shell and Navop Data editions available.",
-        "stars": 2353,
+        "stars": 2382,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -125,7 +125,7 @@
         "id": 1352518039,
         "fullName": "zvae/devtools_hub",
         "description": "实用小工具，主题是剪贴板工具，并添加（长）截图、贴图、json格式化等功能",
-        "stars": 2,
+        "stars": 4,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -156,7 +156,7 @@
         "id": 1415551131,
         "fullName": "Ray-lea/Argus",
         "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-        "stars": 8978,
+        "stars": 12496,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -188,7 +188,7 @@
         "id": 1455066549,
         "fullName": "ZiChuanLan/freebie-radar",
         "description": "白嫖与资讯资源聚合雷达：100+个源定时采集 + AI 二审过滤假福利 + 获取方式分级隔离抽奖/试用/推广 + Telegram 即时推送",
-        "stars": 5164,
+        "stars": 5398,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -220,7 +220,7 @@
         "id": 720999514,
         "fullName": "kunkundi/crossdesk",
         "description": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
-        "stars": 12632,
+        "stars": 13270,
         "language": "C++",
         "archived": false,
         "available": true
@@ -247,7 +247,7 @@
         "id": 872119017,
         "fullName": "D4Vinci/Scrapling",
         "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
-        "stars": 108495,
+        "stars": 108878,
         "language": "Python",
         "archived": false,
         "available": true
@@ -274,7 +274,7 @@
         "id": 1078209382,
         "fullName": "ivankovic/omnidiff",
         "description": "Fast, robust, accurate diffing ",
-        "stars": 1590,
+        "stars": 1595,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -301,7 +301,7 @@
         "id": 1162410458,
         "fullName": "Thysrael/Horizon",
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
-        "stars": 15782,
+        "stars": 15851,
         "language": "Python",
         "archived": false,
         "available": true
@@ -328,7 +328,7 @@
         "id": 1267485499,
         "fullName": "vorssaint/vorssaint-utils",
         "description": "Free and open-source macOS menu bar toolkit.",
-        "stars": 38087,
+        "stars": 38379,
         "language": "Swift",
         "archived": false,
         "available": true
@@ -354,7 +354,7 @@
         "id": 1316470719,
         "fullName": "hypit-ai/hypit",
         "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
-        "stars": 32803,
+        "stars": 33100,
         "language": "TypeScript",
         "archived": false,
         "available": true
@@ -381,7 +381,7 @@
         "id": 1326564974,
         "fullName": "orbien-org/orbien",
         "description": "A lightweight high-performance tunneling tool (~5 MB binary) for exposing local services to the public internet. Supports multiple transport and application protocols, with a pure-Rust cross-platform desktop client and server web UI.",
-        "stars": 1626,
+        "stars": 1631,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -408,7 +408,7 @@
         "id": 1353927715,
         "fullName": "ch6vip/novel-sound",
         "description": "「什锦铺」免费开源的内容聚合客户端：小说、短剧、漫剧、听书、漫画一站搞定 | Flutter UI + Rust 核心 | Android / Windows / Linux | 无广告",
-        "stars": 1995,
+        "stars": 2023,
         "language": "Dart",
         "archived": false,
         "available": true
@@ -462,7 +462,7 @@
         "id": 1373614120,
         "fullName": "robbietilton/Compositor",
         "description": "The Photoshop alternative for Mac",
-        "stars": 19081,
+        "stars": 19123,
         "language": "Swift",
         "archived": false,
         "available": true
@@ -488,7 +488,7 @@
         "id": 1440956372,
         "fullName": "storytold/craft-anything",
         "description": "Craft Anything: understand how any software works, and craft your own.",
-        "stars": 50314,
+        "stars": 51309,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -514,8 +514,8 @@
       "repository": {
         "id": 1445237330,
         "fullName": "DEEIX-AI/Winc",
-        "description": "Winc is a desktop editor built with Rust and its own rendering engine. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
-        "stars": 2669,
+        "description": "winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
+        "stars": 2999,
         "language": "Rust",
         "archived": false,
         "available": true
@@ -541,7 +541,7 @@
         "id": 1465096154,
         "fullName": "onekb/OpenUU",
         "description": "",
-        "stars": 1703,
+        "stars": 2055,
         "language": "Swift",
         "archived": false,
         "available": true
