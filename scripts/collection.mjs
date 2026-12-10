@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { starsBadgeUrl } from '../web/directory.mjs';
 import { previewKey, sameResource, assertUniqueCollection } from './identity.mjs';
 
@@ -179,22 +180,39 @@ export class ApiError extends Error {
   constructor(status, path) { super(`GitHub API 请求失败（${status}）：${path}`); this.status = status; }
 }
 export class GitHub {
-  constructor(token, repository, fetcher = fetch) {
+  constructor(token, repository, fetcher = fetch, wait = sleep) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(repository ?? '')) throw new Error('缺少有效的 GITHUB_REPOSITORY。');
     if (!token) throw new Error('缺少 GH_TOKEN（在 Actions 中使用 github.token）。');
     this.repository = repository;
     this.fetcher = fetcher;
+    this.wait = wait;
     this.headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'awesome-collection' };
   }
   async request(path, method = 'GET', data) {
     if (!path.startsWith('/repos/')) throw new Error('不支持的 API 路径。');
-    const response = await this.fetcher(`https://api.github.com${path}`, {
-      method, headers: { ...this.headers, 'Content-Type': 'application/json' },
-      ...(data === undefined ? {} : { body: JSON.stringify(data) }),
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!response.ok) throw new ApiError(response.status, path);
-    return response.status === 204 ? null : response.json();
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const response = await this.fetcher(`https://api.github.com${path}`, {
+          method, headers: { ...this.headers, 'Content-Type': 'application/json' },
+          ...(data === undefined ? {} : { body: JSON.stringify(data) }),
+          signal: AbortSignal.timeout(30000),
+        });
+        if (!response.ok) throw new ApiError(response.status, path);
+        return response.status === 204 ? null : await response.json();
+      } catch (error) {
+        const networkFailure = error instanceof TypeError || error.name === 'TimeoutError';
+        const transient = networkFailure || (error instanceof ApiError && [500, 502, 503, 504].includes(error.status));
+        if (networkFailure) {
+          const detail = error.cause?.code ?? error.cause?.message;
+          error = new TypeError(`GitHub API 网络请求失败（${method} ${path}）：${error.message}${detail ? `（${detail}）` : ''}`, { cause: error });
+        }
+        // 写请求可能已在服务端完成，不能自动重试留言、标签或状态变更。
+        if (method !== 'GET' || !transient || attempt >= 2) throw error;
+        const delay = 1000 * 2 ** attempt;
+        console.warn(`${error.message}；${delay / 1000} 秒后重试（第 ${attempt + 2}/3 次请求）。`);
+        await this.wait(delay);
+      }
+    }
   }
   async pages(path) {
     const all = [];

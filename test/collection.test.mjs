@@ -210,6 +210,84 @@ test('GitHub 客户端固定 API 域名，正确分页并处理非成功响应',
   const failed = new GitHub('test', 'owner/list', async () => ({ ok: false, status: 403 }));
   await assert.rejects(failed.issue(1), /403/);
 });
+test('GitHub 只读请求在网络中断、超时或读取响应中断后重试', async () => {
+  for (const failure of ['fetch', 'timeout', 'body']) {
+    const waits = [];
+    const signals = [];
+    const client = new GitHub('test-token', 'owner/list', async (url, options) => {
+      signals.push(options.signal);
+      assert.equal(url, 'https://api.github.com/repos/example/tool');
+      if (signals.length === 1) {
+        if (failure === 'timeout') throw new DOMException('请求超时', 'TimeoutError');
+        const error = new TypeError('fetch failed', { cause: Object.assign(new Error('socket closed'), { code: 'ECONNRESET' }) });
+        if (failure === 'fetch') throw error;
+        return { ok: true, status: 200, json: async () => { throw error; } };
+      }
+      return { ok: true, status: 200, json: async () => ({ full_name: 'example/tool', id: 100 }) };
+    }, async delay => { waits.push(delay); });
+    assert.equal((await client.repositoryInfo('example/tool')).id, 100);
+    assert.deepEqual(waits, [1000]);
+    assert.equal(signals.length, 2);
+    assert.notEqual(signals[0], signals[1]);
+  }
+});
+test('GitHub 临时服务错误可恢复，认证、权限和资源错误直接失败', async () => {
+  for (const status of [500, 502, 503, 504, 401, 403, 404, 410, 422, 429, 451]) {
+    let calls = 0;
+    const waits = [];
+    const client = new GitHub('test-token', 'owner/list', async () => {
+      calls++;
+      return calls === 1 ? { ok: false, status } : { ok: true, status: 200, json: async () => ({ number: 1 }) };
+    }, async delay => { waits.push(delay); });
+    if ([500, 502, 503, 504].includes(status)) {
+      assert.equal((await client.issue(1)).number, 1);
+      assert.equal(calls, 2);
+      assert.deepEqual(waits, [1000]);
+    } else {
+      await assert.rejects(client.issue(1), error => error instanceof ApiError && error.status === status);
+      assert.equal(calls, 1);
+      assert.deepEqual(waits, []);
+    }
+  }
+});
+test('GitHub 重试达到三次后仍失败，保留请求地址和底层错误且不泄露令牌', async () => {
+  for (const failure of ['network', 'server']) {
+    let calls = 0;
+    const waits = [];
+    const original = new TypeError('fetch failed', { cause: Object.assign(new Error('socket closed'), { code: 'ECONNRESET' }) });
+    const client = new GitHub('secret-test-token', 'owner/list', async () => {
+      calls++;
+      if (failure === 'network') throw original;
+      return { ok: false, status: 503 };
+    }, async delay => { waits.push(delay); });
+    await assert.rejects(client.issue(1), error => {
+      assert.match(error.message, /\/repos\/owner\/list\/issues\/1/);
+      assert.doesNotMatch(error.message, /secret-test-token/);
+      if (failure === 'network') {
+        assert.ok(error instanceof TypeError);
+        assert.equal(error.cause, original);
+        assert.match(error.message, /GET .*fetch failed.*ECONNRESET/);
+      } else assert.equal(error.status, 503);
+      return true;
+    });
+    assert.equal(calls, 3);
+    assert.deepEqual(waits, [1000, 2000]);
+  }
+});
+test('GitHub 写请求遇到网络或服务错误不自动重试，避免重复留言等副作用', async () => {
+  for (const method of ['POST', 'PATCH', 'DELETE']) {
+    for (const failure of ['network', 'server']) {
+      let calls = 0;
+      const client = new GitHub('test-token', 'owner/list', async () => {
+        calls++;
+        if (failure === 'network') throw new TypeError('fetch failed');
+        return { ok: false, status: 503 };
+      }, async () => { assert.fail('写请求不应等待重试'); });
+      await assert.rejects(client.request('/repos/owner/list/issues/1/comments', method, { body: 'test' }));
+      assert.equal(calls, 1);
+    }
+  }
+});
 test('删除 approved 事件撤销记录，且审批快照哈希对 CRLF 稳定', () => {
   const target = issue();
   const records = { 1: approval(target) };
