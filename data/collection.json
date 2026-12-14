@@ -215,6 +215,37 @@
       }
     },
     {
+      "id": "issue-20",
+      "repository": {
+        "id": 1471593203,
+        "fullName": "rokartur/rscode",
+        "description": "Visual Studio Code, rebuilt in Rust",
+        "stars": 4786,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://rscode.app/",
+      "category": "开发工具",
+      "reason": "Rust + GPUI 实现的原生代码编辑器，以重建 VS Code 的工作台、编辑器和服务为目标，保留熟悉的界面、快捷键与设置；通过独立扩展宿主运行 VS Code 扩展，使用 Open VSX 扩展源，支持 macOS、Linux 和 Windows。适合关注原生桌面体验与资源占用、希望沿用 VS Code 操作习惯的开发者。",
+      "tags": [
+        "Rust",
+        "编辑器",
+        "VS Code",
+        "GPUI",
+        "跨平台",
+        "开发工具",
+        "Open VSX"
+      ],
+      "addedAt": "2026-12-14T00:47:13.521Z",
+      "source": {
+        "issue": 20,
+        "url": "https://github.com/zvae/awesome-collection/issues/20",
+        "author": "zvae",
+        "bodyHash": "f091b57fee987a8028b60f0d38b9b4eca2f27d4017529c3e8c0a1bc825a818e1"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,
