@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-目前共收藏 **21** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
+目前共收藏 **22** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -16,7 +16,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 
 ## 分类目录
 
-- [AI 与大模型](#category-1)（3）
+- [AI 与大模型](#category-1)（4）
 - [开发工具](#category-2)（5）
 - [效率工具](#category-3)（9）
 - [网站与设计](#category-4)（1）
@@ -33,6 +33,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [Thysrael/Horizon](<https://github.com/Thysrael/Horizon>) | 聚合多来源资讯并借助 AI 生成中英文简报，适合搭建个人新闻雷达、跟踪关注主题与自动化资讯整理。 | AI · 资讯聚合 · 自动化 · 日报 | [![Stars](https://img.shields.io/github/stars/Thysrael/Horizon?style=social)](https://github.com/Thysrael/Horizon/stargazers) | [预览](<https://www.horizon1123.top/>) | 手动收录 |
 | [hypit-ai/hypit](<https://github.com/hypit-ai/hypit>) | 用 AI Agent 串联视频脚本、素材与变体制作，适合研究视频内容创作和自动化生产流程。 | AI · 视频制作 · 自动化 · 内容创作 | [![Stars](https://img.shields.io/github/stars/hypit-ai/hypit?style=social)](https://github.com/hypit-ai/hypit/stargazers) | [预览](<https://hypit.ai/>) | 手动收录 |
 | [storytold/craft-anything](<https://github.com/storytold/craft-anything>) | 通过软件界面与行为分析辅助构建网站、应用或游戏，适合研究 AI 辅助的软件理解与项目生成流程。 | AI · 软件分析 · 代码生成 · Rust | [![Stars](https://img.shields.io/github/stars/storytold/craft-anything?style=social)](https://github.com/storytold/craft-anything/stargazers) | — | 手动收录 |
+| [Orkas-AI/Orkas](<https://github.com/Orkas-AI/Orkas>) | 开源（MIT）、本地优先的多 Agent 桌面应用，由 Commander 拆解目标并调度内置专家 Agent 以及 Claude Code、Codex、OpenCode 等 CLI Agent 协作，产出报告、演示稿、视频和 Office 文档等成品；项目保存目标、记忆与待办，支持定时任务持续推进。适合需要把资料整理成可编辑报告或汇报材料、并希望数据和密钥留在本地的个人与小团队。 | 开源 · 桌面应用 · 多 Agent 协作 · 本地优先 | [![Stars](https://img.shields.io/github/stars/Orkas-AI/Orkas?style=social)](https://github.com/Orkas-AI/Orkas/stargazers) | [预览](<https://orkas.ai/?source=gh_zvaecollect&lang=zh>) | [投稿 #19](https://github.com/zvae/awesome-collection/issues/19) |
 
 <a id="category-2"></a>
 

@@ -215,6 +215,34 @@
       }
     },
     {
+      "id": "issue-19",
+      "repository": {
+        "id": 1224575142,
+        "fullName": "Orkas-AI/Orkas",
+        "description": "Orkas is an open-source (MIT), local-first AI team for your desktop: a Commander turns your goal into to-dos and coordinates 16 built-in specialist agents plus Claude Code, Codex, OpenCode, OpenClaw and Hermes, with projects, scheduled automations and connectors. Free app for macOS & Windows; built-in models or your own keys.",
+        "stars": 6461,
+        "language": "JavaScript",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://orkas.ai/?source=gh_zvaecollect&lang=zh",
+      "category": "AI 与大模型",
+      "reason": "开源（MIT）、本地优先的多 Agent 桌面应用，由 Commander 拆解目标并调度内置专家 Agent 以及 Claude Code、Codex、OpenCode 等 CLI Agent 协作，产出报告、演示稿、视频和 Office 文档等成品；项目保存目标、记忆与待办，支持定时任务持续推进。适合需要把资料整理成可编辑报告或汇报材料、并希望数据和密钥留在本地的个人与小团队。",
+      "tags": [
+        "开源",
+        "桌面应用",
+        "多 Agent 协作",
+        "本地优先"
+      ],
+      "addedAt": "2026-12-22T03:20:41.105Z",
+      "source": {
+        "issue": 19,
+        "url": "https://github.com/zvae/awesome-collection/issues/19",
+        "author": "BlueSkyID666",
+        "bodyHash": "20c842b2b9cc42c52623809c24bddd5a7eb1682d367752a8f7fc6f41ddf985ad"
+      }
+    },
+    {
       "id": "issue-20",
       "repository": {
         "id": 1471593203,
