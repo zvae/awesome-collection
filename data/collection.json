@@ -274,6 +274,34 @@
       }
     },
     {
+      "id": "issue-21",
+      "repository": {
+        "id": 1319772065,
+        "fullName": "sufaith/xxf-json-frontend-toolbox",
+        "description": "Private browser-based JSON and frontend conversion tools for xxf.app",
+        "stars": 0,
+        "language": "TypeScript",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://xxf.app/",
+      "category": "开发工具",
+      "reason": "项目自荐。联调接口时，可以把两次返回的 JSON 放在浏览器里对比，检查字段增删和类型变化。处理长整型 ID 时，格式化器的“仅调整空白”模式可以保留原始数字文本，避免把 ID 舍入。还可以从示例生成 TypeScript 接口，或将 Java Properties 配置转为 YAML。上述操作无需注册。",
+      "tags": [
+        "JSON",
+        "TypeScript",
+        "YAML",
+        "接口调试"
+      ],
+      "addedAt": "2026-12-22T06:11:15.354Z",
+      "source": {
+        "issue": 21,
+        "url": "https://github.com/zvae/awesome-collection/issues/21",
+        "author": "sufaith",
+        "bodyHash": "b6d95ee49f6a83a10daf944e2f184ec1e38c81c1355b89b5f22d19565514f7eb"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,

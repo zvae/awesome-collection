@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-目前共收藏 **22** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
+目前共收藏 **23** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -17,7 +17,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 ## 分类目录
 
 - [AI 与大模型](#category-1)（4）
-- [开发工具](#category-2)（5）
+- [开发工具](#category-2)（6）
 - [效率工具](#category-3)（9）
 - [网站与设计](#category-4)（1）
 - [数据处理](#category-5)（2）
@@ -46,6 +46,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [DEEIX-AI/Winc](<https://github.com/DEEIX-AI/Winc>) | Rust 编写、采用自有渲染引擎的桌面编辑器，可作为轻量原生代码编辑器的候选。 | Rust · 编辑器 · 桌面应用 | [![Stars](https://img.shields.io/github/stars/DEEIX-AI/Winc?style=social)](https://github.com/DEEIX-AI/Winc/stargazers) | [预览](<https://winc.si/>) | 手动收录 |
 | [feigeCode/navop](<https://github.com/feigeCode/navop>) | Rust + GPUI 编写的原生桌面工作台，把 MySQL / PostgreSQL / ClickHouse 等数据库客户端、Redis / MongoDB 浏览、SSH / SFTP、终端、端口转发与远程桌面收进同一个窗口，还提供 SQL 生成与 ACP Agent 协作，全程不依赖 WebView 或 Electron。适合后端与运维用一个工具替代数据库客户端加终端工具的组合。 | Rust · 数据库客户端 · SSH · 终端 · 桌面应用 · AI | [![Stars](https://img.shields.io/github/stars/feigeCode/navop?style=social)](https://github.com/feigeCode/navop/stargazers) | [预览](<https://navop.dev/>) | [投稿 #10](https://github.com/zvae/awesome-collection/issues/10) |
 | [rokartur/rscode](<https://github.com/rokartur/rscode>) | Rust + GPUI 实现的原生代码编辑器，以重建 VS Code 的工作台、编辑器和服务为目标，保留熟悉的界面、快捷键与设置；通过独立扩展宿主运行 VS Code 扩展，使用 Open VSX 扩展源，支持 macOS、Linux 和 Windows。适合关注原生桌面体验与资源占用、希望沿用 VS Code 操作习惯的开发者。 | Rust · 编辑器 · VS Code · GPUI · 跨平台 · 开发工具 · Open VSX | [![Stars](https://img.shields.io/github/stars/rokartur/rscode?style=social)](https://github.com/rokartur/rscode/stargazers) | [预览](<https://rscode.app/>) | [投稿 #20](https://github.com/zvae/awesome-collection/issues/20) |
+| [sufaith/xxf-json-frontend-toolbox](<https://github.com/sufaith/xxf-json-frontend-toolbox>) | 项目自荐。联调接口时，可以把两次返回的 JSON 放在浏览器里对比，检查字段增删和类型变化。处理长整型 ID 时，格式化器的“仅调整空白”模式可以保留原始数字文本，避免把 ID 舍入。还可以从示例生成 TypeScript 接口，或将 Java Properties 配置转为 YAML。上述操作无需注册。 | JSON · TypeScript · YAML · 接口调试 | [![Stars](https://img.shields.io/github/stars/sufaith/xxf-json-frontend-toolbox?style=social)](https://github.com/sufaith/xxf-json-frontend-toolbox/stargazers) | [预览](<https://xxf.app/>) | [投稿 #21](https://github.com/zvae/awesome-collection/issues/21) |
 
 <a id="category-3"></a>
 
