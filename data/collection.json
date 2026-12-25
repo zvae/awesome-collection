@@ -215,6 +215,26 @@
       }
     },
     {
+      "id": "issue-18",
+      "repository": null,
+      "previewUrl": "https://net.anagnoraxis.com/",
+      "category": "开发工具",
+      "reason": "中文网络排障工具集，提供出口与分流核对、IP 归属信息、DNS 解析器对照查询、WebRTC 与 IPv6 检查及 Claude/ChatGPT 连通性测试，并配 12 个主题的排查指南。结果留在本地浏览器、分享默认脱敏，适合排查代理分流、DNS 或 WebRTC 异常。",
+      "tags": [
+        "网络诊断",
+        "DNS",
+        "浏览器工具",
+        "中文"
+      ],
+      "addedAt": "2026-12-25T01:06:32.854Z",
+      "source": {
+        "issue": 18,
+        "url": "https://github.com/zvae/awesome-collection/issues/18",
+        "author": "Anagnoraxis",
+        "bodyHash": "8dac1089b6b2f1ecc7faecf25eba176e02d77cc41d1fd0706fd20fff1df7cd6e"
+      }
+    },
+    {
       "id": "issue-19",
       "repository": {
         "id": 1224575142,
