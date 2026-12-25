@@ -322,6 +322,38 @@
       }
     },
     {
+      "id": "issue-26",
+      "repository": {
+        "id": 1461522454,
+        "fullName": "HuhDept/WinRust",
+        "description": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
+        "stars": 13286,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": null,
+      "category": "效率工具",
+      "reason": "Rust 编写的原生 Win32 Windows 10/11 Shell 替代与系统工具集（无 .NET / Electron），单个安装程序可选装 topbar 任务栏、标签页文件管理器、基于 NTFS MFT 的即时搜索（Alt+Space）、任务管理器、磁盘占用可视化与磁盘清理等组件，支持 9 种界面风格、13 种语言与沙箱化 Mod，强调轻量、可单独卸载和回滚。适合想精简 Windows 或尝试 Rust 原生桌面工具的用户。注意：项目仍处 v0.x 快速迭代期，替换 Shell 对系统改动较深，安装包暂未代码签名，purge 清理不可逆，建议先在虚拟机或备用机体验。",
+      "tags": [
+        "Rust",
+        "Windows",
+        "Shell",
+        "文件管理",
+        "任务管理",
+        "系统工具",
+        "桌面应用",
+        "观察中"
+      ],
+      "addedAt": "2026-12-25T01:32:02.738Z",
+      "source": {
+        "issue": 26,
+        "url": "https://github.com/zvae/awesome-collection/issues/26",
+        "author": "zvae",
+        "bodyHash": "d66183b6be2d685079ff2220d91b5b23ddc3e34547906050c89ea6605160e4ef"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,

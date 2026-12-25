@@ -2,7 +2,7 @@
 
 记录值得收藏的开源项目、在线工具与网站。
 
-目前共收藏 **24** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
+目前共收藏 **25** 项。欢迎通过 Issue 投稿，审核通过后自动更新。
 
 提交入口：仓库顶部 **Issues → New issue → 收藏推荐**。仓库地址、预览地址至少填一个，分类和说明必填，标签可选。
 
@@ -18,7 +18,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 
 - [AI 与大模型](#category-1)（4）
 - [开发工具](#category-2)（7）
-- [效率工具](#category-3)（9）
+- [效率工具](#category-3)（10）
 - [网站与设计](#category-4)（1）
 - [数据处理](#category-5)（2）
 - [学习资源](#category-6)（0）
@@ -64,6 +64,7 @@ Stars 使用 [Shields.io 动态徽章](https://shields.io/badges/git-hub-repo-st
 | [zvae/devtools\_hub](<https://github.com/zvae/devtools_hub>) | Rust + egui 编写的桌面小工具集，覆盖 macOS 与 Windows：剪贴板历史管理、文件搜索、JSON 编辑与格式化、时间戳转换、随机密码生成、Base64 / URL / UTF-8 编解码，以及截屏标注与贴图；还参照 uTools 做了鼠标中键快捷面板，选中 JSON 或时间戳后按中键即可带入对应工具。适合想要一个轻量本地工具收纳盒的用户。 | Rust · 剪贴板 · 截图贴图 · JSON · 时间戳 · 密码生成 · 桌面应用 | [![Stars](https://img.shields.io/github/stars/zvae/devtools_hub?style=social)](https://github.com/zvae/devtools_hub/stargazers) | — | [投稿 #11](https://github.com/zvae/awesome-collection/issues/11) |
 | [Ray-lea/Argus](<https://github.com/Ray-lea/Argus>) | Rust + GPUI Kit 构建的原生 Windows 任务管理器，提供进程树及 CPU、内存、磁盘、网络、GPU 实时监控，支持性能历史回溯、查找文件占用、查看端口连接，以及管理服务和启动项；还可通过 MCP 向 AI 客户端提供只读系统信息。适合替代系统任务管理器、排查资源占用与系统卡顿。 | Rust · Windows · 任务管理 · 系统监控 · 进程管理 · GPUI · MCP · 桌面应用 | [![Stars](https://img.shields.io/github/stars/Ray-lea/Argus?style=social)](https://github.com/Ray-lea/Argus/stargazers) | [预览](<https://argustask.com/>) | [投稿 #12](https://github.com/zvae/awesome-collection/issues/12) |
 | [ZiChuanLan/freebie-radar](<https://github.com/ZiChuanLan/freebie-radar>) | 可自托管的福利与资讯聚合工具，定时采集开发者社区、游戏平台、GitHub、Reddit、Telegram 和 RSS 等来源，通过规则初筛、AI 语义审核与跨源去重，将免费资源、限时优惠、开源项目和新闻分类展示，并按关键词、类别等条件推送到 Telegram。支持 Docker 部署，适合集中追踪软件限免、游戏福利及技术资讯，减少逐站浏览和无关信息干扰。 | 自托管 · 信息聚合 · AI · 自动化 · RSS · Telegram · 限免 · Docker | [![Stars](https://img.shields.io/github/stars/ZiChuanLan/freebie-radar?style=social)](https://github.com/ZiChuanLan/freebie-radar/stargazers) | [预览](<https://radar.zichuanlan.top/>) | [投稿 #13](https://github.com/zvae/awesome-collection/issues/13) |
+| [HuhDept/WinRust](<https://github.com/HuhDept/WinRust>) | Rust 编写的原生 Win32 Windows 10/11 Shell 替代与系统工具集（无 .NET / Electron），单个安装程序可选装 topbar 任务栏、标签页文件管理器、基于 NTFS MFT 的即时搜索（Alt+Space）、任务管理器、磁盘占用可视化与磁盘清理等组件，支持 9 种界面风格、13 种语言与沙箱化 Mod，强调轻量、可单独卸载和回滚。适合想精简 Windows 或尝试 Rust 原生桌面工具的用户。注意：项目仍处 v0.x 快速迭代期，替换 Shell 对系统改动较深，安装包暂未代码签名，purge 清理不可逆，建议先在虚拟机或备用机体验。 | Rust · Windows · Shell · 文件管理 · 任务管理 · 系统工具 · 桌面应用 · 观察中 | [![Stars](https://img.shields.io/github/stars/HuhDept/WinRust?style=social)](https://github.com/HuhDept/WinRust/stargazers) | — | [投稿 #26](https://github.com/zvae/awesome-collection/issues/26) |
 
 <a id="category-4"></a>
 
