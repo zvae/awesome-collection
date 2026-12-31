@@ -354,6 +354,38 @@
       }
     },
     {
+      "id": "issue-30",
+      "repository": {
+        "id": 1450525814,
+        "fullName": "Koimsurai/Arke",
+        "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+        "stars": 32774,
+        "language": "Rust",
+        "archived": false,
+        "available": true
+      },
+      "previewUrl": "https://arke.page/",
+      "category": "效率工具",
+      "reason": "Rust + GPUI 编写的 GPU 渲染 Windows 10/11 文件管理器，单 exe 分发，另有 Linux 预览版。列表、排序、缩略图、搜索与文件操作均在 UI 线程外执行，大目录和离线网络共享下仍保持流畅；支持标签页与工作区、双栏对比、空格键 Quick Look 预览（图片/RAW/PDF/Office/压缩包/音视频）、标签、即时全盘文件名搜索、批量重命名、Shelf 暂存与可暂停/撤销的文件任务，并可选替代系统资源管理器打开文件夹。默认不改动系统设置，卸载可还原；安装包未做 Windows 代码签名，首次运行可能触发 SmartScreen 提示。",
+      "tags": [
+        "Rust",
+        "GPUI",
+        "文件管理",
+        "桌面应用",
+        "Windows",
+        "标签页",
+        "快速预览",
+        "双栏"
+      ],
+      "addedAt": "2026-12-31T00:59:51.483Z",
+      "source": {
+        "issue": 30,
+        "url": "https://github.com/zvae/awesome-collection/issues/30",
+        "author": "zvae",
+        "bodyHash": "d4d2253991333113eee0091ce92b4a8aece7a1626e39d7baae819ae593ab577b"
+      }
+    },
+    {
       "id": "repo-720999514",
       "repository": {
         "id": 720999514,
